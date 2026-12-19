@@ -3,12 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>MultiView VSR · 中文多视角唇语数据集</title>
-  <meta name="description" content="Seven synchronized views of Chinese visual speech. Explore four silent lip clips frame by frame and compare camera angles. 七机位中文多视角唇语数据集，支持逐帧查看唇部样例。">
+  <title>MultiView VSR · 多视角中文唇读数据集</title>
+  <meta name="description" content="多视角中文唇读数据集包含 59 名说话人、20,122 组录制和 140,850 段配对视频。在线查看唇部样例、七个机位、逐字标注及训练测试划分。">
+  <link rel="alternate" hreflang="zh-CN" href="https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh">
+  <link rel="alternate" hreflang="en" href="https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html">
+  <script>
+    // Keep old language links and section anchors working.
+    const requested=new URLSearchParams(location.search).get('lang');
+    const zhPage=document.documentElement.lang==='zh-CN';
+    const auto=zhPage && !requested && location.pathname.endsWith('/') && navigator.language.toLowerCase().startsWith('en');
+    if(zhPage && (requested==='en'||auto)) location.replace('en.html'+location.hash);
+    if(!zhPage && requested==='zh') location.replace('./?lang=zh'+location.hash);
+  </script>
   <meta name="theme-color" content="#fbfcff">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=fff890a956">
-  <script defer src="assets/main.js?v=0c2b1b97ef"></script>
+  <link rel="stylesheet" href="assets/style.css?v=85e5910fff">
+  <script defer src="assets/main.js?v=61cc4b6c69"></script>
 </head>
 <body id="overview">
 <svg xmlns="http://www.w3.org/2000/svg" class="glyphs" aria-hidden="true">
@@ -23,14 +33,16 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#overview"><img src="assets/icon.svg" alt="">MultiView VSR</a>
-    <nav aria-label="主导航" data-label="Main navigation">
-      <a href="#samples" data-en="Samples">唇部样例</a>
-      <a href="#views" data-en="Camera views">机位对比</a>
-      <a href="#research" data-en="Research">研究方向</a>
-      <a href="#access" data-en="Data access">数据获取</a>
+    <nav aria-label="主导航">
+      <a href="#samples">唇部样例</a>
+      <a href="#views">机位对比</a>
+      <a href="#statistics">数据统计</a>
+      <a href="#splits">训练与测试</a>
+      <a href="#quality">质量检查</a>
+      <a href="#access">数据获取</a>
     </nav>
     <div class="utility">
-      <button id="langBtn" type="button"><svg class="icon"><use href="#lang"/></svg><span data-en="中文">EN</span></button>
+      <a id="langBtn" href="en.html" hreflang="en" lang="en"><svg class="icon"><use href="#lang"/></svg><span>English</span></a>
       <a class="git" href="https://github.com/zhangjinrui1999/MultiView-VSR-Dataset" aria-label="GitHub"><svg class="icon"><use href="#github"/></svg><span>GitHub</span></a>
     </div>
   </div>
@@ -40,11 +52,11 @@
     <div class="intro">
       <div class="eyebrow"><span></span>Visual Speech Recognition</div>
       <h1 id="name">MultiView <em>VSR</em></h1>
-      <p class="subtitle" data-en="Chinese Multi-View Lipreading Dataset">中文多视角唇语数据集</p>
-      <p class="lead" data-en="Seven synchronized cameras capture each utterance. Compare the same lip movement frame by frame, from a frontal view to a 75° side view.">七台相机同步记录同一次发音。从正面到 75° 侧面，逐帧比较同一个唇部动作。</p>
+      <p class="subtitle">多视角中文唇读数据集</p>
+      <p class="lead">从正面、斜侧面到侧面，最多七个机位记录同一次中文发音。每段配对样本包含 256 × 256 头部视频、96 × 96 下半脸视频和逐字时间戳。</p>
       <div class="actions">
-        <a class="primary" href="#samples"><svg class="icon"><use href="#play"/></svg><span data-en="View clips">观看唇部样例</span></a>
-        <a class="secondary" href="#views"><span data-en="Explore views">探索七个机位</span><svg class="icon"><use href="#next"/></svg></a>
+        <a class="primary" href="#samples"><svg class="icon"><use href="#play"/></svg><span>观看唇部样例</span></a>
+        <a class="secondary" href="#views"><span>探索七个机位</span><svg class="icon"><use href="#next"/></svg></a>
       </div>
     </div>
     <figure class="instrument">
@@ -59,52 +71,52 @@
           <g fill="#456fee"><circle cx="30" cy="252" r="3.5"/><circle cx="507" cy="132" r="3.5"/></g>
         </svg>
         <canvas id="heroFace" width="512" height="512" role="img" aria-label="程序生成的人脸点云示意"></canvas>
-        <div class="readout"><span id="activeID">H45</span><span class="angle" id="activeYaw">45°</span></div>
-        <div class="tilt"><span data-en="UPWARD TILT">仰角</span> <b id="activeTilt">0°</b></div>
+        <div class="readout"><span id="activeID">l45</span><span class="angle" id="activeYaw">45°</span></div>
+        <div class="tilt"><span>配对视频</span> <b id="activeCount">20,122</b></div>
       </div>
       <figcaption>
-        <button type="button" class="circle prev" id="prev" aria-label="上一个机位" data-label="Previous view"><svg class="icon"><use href="#next"/></svg></button>
+        <button type="button" class="circle prev" id="prev" aria-label="上一个机位"><svg class="icon"><use href="#next"/></svg></button>
         <span class="caption" aria-live="polite" id="activeView"></span>
-        <button type="button" class="circle" id="nextView" aria-label="下一个机位" data-label="Next view"><svg class="icon"><use href="#next"/></svg></button>
+        <button type="button" class="circle" id="nextView" aria-label="下一个机位"><svg class="icon"><use href="#next"/></svg></button>
       </figcaption>
     </figure>
   </section>
   <dl class="wrap stats">
-    <div><dt data-en="Synchronized cameras">同步机位</dt><dd>7</dd></div>
-    <div><dt data-en="Speakers">说话人</dt><dd><small>≈</small>100</dd></div>
-    <div><dt data-en="Everyday scenarios">日常对话场景</dt><dd>40</dd></div>
-    <div><dt data-en="Subscenarios per scenario">每个场景的子场景数</dt><dd>10–20</dd></div>
+    <div><dt>说话人</dt><dd>59</dd></div>
+    <div><dt>录制组</dt><dd>20,122</dd></div>
+    <div><dt>配对视频</dt><dd>140,850</dd></div>
+    <div><dt>七视角齐全的录制组占比</dt><dd>99.98%</dd></div>
   </dl>
   <section class="wrap block" id="samples" aria-labelledby="sampleTitle">
     <div class="eyebrow"><span></span>Sample clips</div>
     <div class="sectionHead">
-      <h2 id="sampleTitle" data-en="Lip movements, frame by frame">逐帧观察唇形变化</h2>
-      <div class="filters sampleSpeeds" role="group" aria-label="播放速度" data-label="Playback speed">
+      <h2 id="sampleTitle">逐帧观察唇形变化</h2>
+      <div class="filters sampleSpeeds" role="group" aria-label="播放速度">
         <button type="button" data-rate="0.25" aria-pressed="false">0.25×</button>
         <button type="button" data-rate="0.5" aria-pressed="false">0.5×</button>
         <button type="button" data-rate="1" aria-pressed="true">1×</button>
       </div>
     </div>
-    <p class="hint" data-en="Play each clip at its original speed or in slow motion. Step through the frames to see when the lips meet and part.">选择一段样例，切换播放速度，或逐帧查看上下唇接触与分离的瞬间。</p>
+    <p class="hint">选择一段样例，切换播放速度，或逐帧查看上下唇接触与分离的瞬间。</p>
     <div class="sampleGrid">
       <div class="sampleClip" role="group" aria-labelledby="clip01">
-        <div class="sampleHead"><h3 id="clip01" data-en="Clip 01">样例 01</h3><span></span></div>
+        <div class="sampleHead"><h3 id="clip01">样例 01</h3><span></span></div>
         <video poster="assets/samples/01.jpg" src="assets/samples/01.mp4" aria-labelledby="clip01" controls muted loop playsinline preload="auto"></video>
       </div>
       <div class="sampleClip" role="group" aria-labelledby="clip02">
-        <div class="sampleHead"><h3 id="clip02" data-en="Clip 02">样例 02</h3><span></span></div>
+        <div class="sampleHead"><h3 id="clip02">样例 02</h3><span></span></div>
         <video poster="assets/samples/02.jpg" src="assets/samples/02.mp4" aria-labelledby="clip02" controls muted loop playsinline preload="auto"></video>
       </div>
       <div class="sampleClip" role="group" aria-labelledby="clip03">
-        <div class="sampleHead"><h3 id="clip03" data-en="Clip 03">样例 03</h3><span></span></div>
+        <div class="sampleHead"><h3 id="clip03">样例 03</h3><span></span></div>
         <video poster="assets/samples/03.jpg" src="assets/samples/03.mp4" aria-labelledby="clip03" controls muted loop playsinline preload="auto"></video>
       </div>
       <div class="sampleClip" role="group" aria-labelledby="clip04">
-        <div class="sampleHead"><h3 id="clip04" data-en="Clip 04">样例 04</h3><span></span></div>
+        <div class="sampleHead"><h3 id="clip04">样例 04</h3><span></span></div>
         <video poster="assets/samples/04.jpg" src="assets/samples/04.mp4" aria-labelledby="clip04" controls muted loop playsinline preload="auto"></video>
       </div>
     </div>
-    <p class="viewNote" data-en="These four excerpts are shown independently. Each shows only the mouth in grayscale. Audio and recording metadata have been removed.">四段实拍样例独立展示，仅保留灰度唇部画面。音轨、原始编号和拍摄信息均已移除。</p>
+    <p class="viewNote">四段实拍样例独立展示，仅保留灰度唇部画面。音轨、原始编号和拍摄信息均已移除。</p>
     <template id="sampleControls">
       <div class="sampleControls">
         <input type="range" min="1" max="1" value="1" step="1">
@@ -116,58 +128,146 @@
       </div>
     </template>
   </section>
-  <section class="wrap block" id="views">
+  <section class="wrap block" id="views" aria-labelledby="viewsHeading">
     <div class="eyebrow"><span></span>Camera views</div>
     <div class="sectionHead">
-      <h2 data-en="One utterance, seven views">同一次发音，七个视角</h2>
-      <div class="filters" role="group" aria-label="筛选机位" data-label="Filter cameras">
-        <button data-filter="all" aria-pressed="true" data-en="All">全部</button>
-        <button data-filter="level" aria-pressed="false" data-en="Level">平视</button>
-        <button data-filter="up" aria-pressed="false" data-en="Upward">仰拍</button>
+      <h2 id="viewsHeading">七个机位下的中文发音</h2>
+      <div class="filters" role="group" aria-label="按音轨筛选机位">
+        <button data-filter="all" aria-pressed="true">全部</button>
+        <button data-filter="audio" aria-pressed="false">部分有声</button>
+        <button data-filter="silent" aria-pressed="false">无音轨</button>
       </div>
     </div>
-    <p class="hint" data-en="Select a view to compare it with another angle. The point clouds are illustrations generated in code.">选择一个机位，与其他角度并排对照。人脸点云为程序生成的示意图。</p>
+    <p class="hint">点击机位卡片，并排对比拍摄方向和视频数量。人脸点云为示意图。20,122 组录制中，20,118 组有完整的七个视角，其余 4 组缺少 z45 视频。</p>
     <div class="gallery" id="gallery"></div>
-    <noscript>请启用 JavaScript 使用交互式机位对比。七个机位的详细角度见 README。 Enable JavaScript for the interactive view comparison, or see the camera table in the README.</noscript>
-    <p class="viewNote" data-en="Five cameras record at eye level. Two more look up by 15° from the front and from a 45° angle.">五台相机平视拍摄，另两台分别在正面和水平 45° 方向向上仰拍 15°。</p>
+    <noscript>各机位统计见中文 README。请启用 JavaScript 使用机位对比。</noscript>
+    <p class="viewNote">原始配对视频中，15,716 段（11.16%）含 AAC 音轨，均来自独立文稿语料的 6 名说话人。公开样例均已移除音轨。</p>
+    <article class="alignment" id="alignment">
+      <div>
+        <h3>怎样在两个视角里找到同一个字？</h3>
+        <p>在每个视角中，先取该字标注区间的中点，再找显示时间戳（PTS）最接近的帧。以“大”字为例，两个机位选中帧的 PTS 相差 440 毫秒。直接按相同帧号取图，可能对应不同的字。</p>
+        <button type="button" data-pair="1,2"><span>对比 l45 与 z</span><svg class="icon"><use href="#compare"/></svg></button>
+      </div>
+      <figure class="timeline">
+        <div class="timeAxis" aria-hidden="true"><span>1,400</span><span>1,600</span><span>1,800</span><span>2,000</span></div>
+        <div class="timeTrack" style="--pos:13.333333%"><code>l45</code><div><b lang="zh-CN">大</b></div><strong>1,480 ms</strong></div>
+        <div class="timeTrack" style="--pos:86.666667%"><code>z</code><div><b lang="zh-CN">大</b></div><strong>1,920 ms</strong></div>
+        <figcaption>同一组录制中“大”字对应帧的 PTS（毫秒）</figcaption>
+      </figure>
+    </article>
   </section>
-  <section class="wrap block divide" id="research">
-    <div>
-      <div class="eyebrow"><span></span>Research</div>
-      <h2 data-en="Studying visual speech">多视角唇语研究</h2>
-      <p class="detail" data-en="The dialogue covers 40 everyday scenarios. Scripts draw on material collected online and AI-generated conversations, with no fixed sentence patterns.">录制内容覆盖 40 个日常生活场景。对话脚本取材于网络收集的素材和 AI 生成的对话，句式不固定。</p>
+  <section class="wrap block" id="statistics" aria-labelledby="statsHeading">
+    <div class="eyebrow"><span></span>Dataset statistics</div>
+    <div class="sectionHead"><h2 id="statsHeading">录制组、配对视频与文本</h2></div>
+    <p class="hint">同一说话人在不同机位下的同名视频归为一组。单个机位的视频与同名 JSON 标注配对后计为一段，头部和下半脸两种画面只计一次。</p>
+    <div class="counts">
+      <div>
+        <h3>各类语料的录制组占比</h3>
+        <div class="distribution" aria-hidden="true">
+          <i style="flex:11697"></i><i style="flex:5281"></i><i style="flex:3144"></i>
+        </div>
+        <table>
+          <thead><tr><th scope="col">语料</th><th scope="col">录制组</th><th scope="col">占比</th><th scope="col">配对视频</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><i></i><span>通用</span></th><td>11,697</td><td>58.13%</td><td>81,879</td></tr>
+            <tr><th scope="row"><i></i><span>安全</span></th><td>5,281</td><td>26.24%</td><td>36,967</td></tr>
+            <tr><th scope="row"><i></i><span>独立文稿</span></th><td>3,144</td><td>15.62%</td><td>22,004</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">合计</th><td>20,122</td><td>100%</td><td>140,850</td></tr></tfoot>
+        </table>
+      </div>
+      <div class="descriptions">
+        <article>
+          <h3>每组取一份参考文稿</h3>
+          <p>每组取各视角中出现次数最多的参考文稿，得到 20,122 篇不同文稿、82,065 句、520,804 个非空白字符。用 jieba 0.42.1 分词后，共有 27,160 种词。</p>
+        </article>
+        <article>
+          <h3>汇总所有视角的标注</h3>
+          <p>140,850 份 JSON 共含 574,412 条句子标注、3,627,983 条逐字时间戳，起止时间以毫秒为单位。头部和下半脸两种画面各有 26,574,926 帧，帧率为 25 fps。</p>
+        </article>
+      </div>
     </div>
-    <div class="topics">
-      <article><h3 data-en="Which lip movements are harder to see in profile?">从侧面看，哪些唇部动作更难辨认？</h3>
-        <p data-en="Follow the same utterance from 0° to 75° and compare where recognition errors occur across the five level views.">沿五个平视机位，从 0° 到 75° 逐帧查看同一句话，比较不同角度下出现识别错误的发音片段。</p>
-        <button data-pair="0,4">H0 / H75 <svg class="icon"><use href="#compare"/></svg></button>
+  </section>
+  <section class="wrap block" id="splits" aria-labelledby="splitsHeading">
+    <div class="eyebrow"><span></span>Train &amp; test</div>
+    <div class="sectionHead">
+      <h2 id="splitsHeading">四种训练与测试划分</h2>
+    </div>
+    <p class="hint">四种方案均按录制组以 9∶1 划分，同一组的所有机位始终放在一起。训练集含 18,110 组（126,766 段），测试集含 2,012 组（14,084 段），测试组均有七个视角。</p>
+    <table class="splitTable">
+      <thead><tr>
+        <th scope="col">方案与研究问题</th>
+        <th scope="col"><span>说话人数</span><small>训练 / 测试</small></th>
+        <th scope="col">测试词覆盖率</th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row"><b>A</b><span>评估对新说话人的泛化能力</span></th><td>52 / 7</td><td><div><i style="--value:81.77%"></i>81.77%</div></td></tr>
+        <tr><th scope="row"><b>B</b><span>按说话人和语料分层</span></th><td>59 / 59</td><td><div><i style="--value:91.12%"></i>91.12%</div></td></tr>
+        <tr><th scope="row"><b>C</b><span>让测试集覆盖更多训练词</span></th><td>59 / 59</td><td><div><i style="--value:80.57%"></i>80.57%</div></td></tr>
+        <tr><th scope="row"><b>D</b><span>用已见词组成新文稿</span></th><td>59 / 59</td><td><div><i style="--value:100%"></i>100%</div></td></tr>
+      </tbody>
+    </table>
+    <p class="hint coverage">测试词覆盖率指测试词表中出现在训练集里的词种比例，衡量词表重合程度，与识别准确率不同。仅方案 A 的训练和测试说话人完全分离。</p>
+    <div id="research" class="interpret">
+      <article>
+        <h3>想覆盖更多训练词，为什么选 C？</h3>
+        <p>换用训练词表作分母，方案 C 的测试文稿覆盖了训练集中 42.57% 的词种，在四种方案中最高。</p>
       </article>
-      <article><h3 data-en="How does a 15° upward tilt change the view?">仰拍 15° 会怎样改变可见的唇形？</h3>
-        <p data-en="Compare level and upward views at the same horizontal angle. Repeat the comparison at 0° and 45° to isolate the effect of camera tilt.">保持水平角不变，分别对比正面和 45° 方向的平视与仰拍画面，观察仰角对唇形可见性的影响。</p>
-        <button data-pair="0,5">H0 / E0 <svg class="icon"><use href="#compare"/></svg></button>
-        <button data-pair="2,6">H45 / E45 <svg class="icon"><use href="#compare"/></svg></button>
+      <article>
+        <h3>词都见过，组合也见过吗？</h3>
+        <p>方案 D 的 4,839 种测试词都在训练中出现过，但连续两词的覆盖率降至 76.77%，连续三词仅为 50.96%。</p>
       </article>
+    </div>
+  </section>
+  <section class="wrap block divide" id="quality">
+    <div>
+      <div class="eyebrow"><span></span>Data quality</div>
+      <h2>样本读取与质量检查</h2>
+      <p class="detail">统计范围为按说话人去重后保留的 59 人。35 段缺少标签的视频和 4 份没有对应视频的标签均未计入配对样本。</p>
+    </div>
+    <div class="checks">
+      <details open>
+        <summary>画面和标注如何存储？</summary>
+        <p>LMDB 保存按帧编码的 WebP 图像、标签与元数据。同一视角下，256 × 256 头部画面与 96 × 96 下半脸画面共用帧号和 PTS。需要音频时，从含音轨的原始 MP4 读取。</p>
+        <dl class="schema">
+          <div><dt><code>sentences[].reference_text</code></dt><dd>参考文稿</dd></div>
+          <div><dt><code>sentences[].text</code></dt><dd>该视角的句子标注</dd></div>
+          <div><dt><code>chars[].start / end</code></dt><dd>逐字起止时间（毫秒）</dd></div>
+        </dl>
+      </details>
+      <details>
+        <summary>哪些录制组只进入训练集？</summary>
+        <p>录制复核清单中的 296 组均只进入训练集，复核原因包括视角缺失、疑似错号、时间偏移或文稿差异。</p>
+      </details>
+      <details>
+        <summary>哪些标注超出了视频终点？</summary>
+        <p>181 组中的 214 段视频存在末句标注超过视频终点的情况。方案 A、B、C、D 的测试集分别涉及 0、14、21、10 段。</p>
+      </details>
+      <details>
+        <summary>下半脸裁剪如何复核？</summary>
+        <p>自动检查提示 2,451 段视频可能存在遮挡、嘴唇出画或定位不稳，其中 533 段优先复核，1,918 段一般复核。裁剪提示与录制级复核相互独立。</p>
+      </details>
     </div>
   </section>
   <section class="wrap block divide" id="access">
     <div><div class="eyebrow"><span></span>Data access</div>
-    <h2 data-en="Dataset availability">数据获取</h2></div>
-    <div><p class="detail" data-en="The public project includes a dataset overview, four processed lip clips and an interactive camera diagram. Original recordings and other raw data are not distributed here.">本项目公开数据集介绍、四段经过隐私处理的唇部样例和交互式机位示意图。原始录制文件及其他原始数据不在此提供下载。</p>
-    <a class="repo" id="readme" href="https://github.com/zhangjinrui1999/MultiView-VSR-Dataset/blob/main/README.zh-CN.md"><span data-en="Read the dataset overview">阅读数据集说明</span><svg class="icon"><use href="#out"/></svg></a>
+    <h2>数据获取</h2></div>
+    <div><p class="detail">本项目公开数据集说明、交互式机位示意图和四段经过隐私处理的唇部样例。原始录制、逐段标注、LMDB 数据库及划分清单不在本仓库提供下载。</p>
+    <a class="repo" id="readme" href="https://github.com/zhangjinrui1999/MultiView-VSR-Dataset/blob/main/README.zh-CN.md"><span>阅读数据集说明</span><svg class="icon"><use href="#out"/></svg></a>
     <a class="repo" href="https://github.com/zhangjinrui1999/MultiView-VSR-Dataset"><svg class="icon"><use href="#github"/></svg> MultiView-VSR-Dataset <svg class="icon"><use href="#out"/></svg></a></div>
   </section>
 </main>
-<footer class="wrap"><a class="brand" href="#overview"><img src="assets/icon.svg" alt="">MultiView VSR</a><a href="#overview"><span data-en="Back to top">返回顶部</span> ↑</a></footer>
+<footer class="wrap"><a class="brand" href="#overview"><img src="assets/icon.svg" alt="">MultiView VSR</a><a href="#overview"><span>返回顶部</span> ↑</a></footer>
 <dialog id="comparison" aria-labelledby="compareTitle">
   <div class="dialogTop">
-    <h2 id="compareTitle" data-en="Compare camera views">机位对比</h2>
-    <button id="dismiss" type="button" class="circle" data-label="Close comparison" aria-label="关闭对比"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="compareTitle">机位对比</h2>
+    <button id="dismiss" type="button" class="circle" aria-label="关闭对比"><svg class="icon"><use href="#close"/></svg></button>
   </div>
   <div class="pair">
-    <div><select id="leftView" data-label="Left view" aria-label="左侧机位"></select><canvas id="leftFace" role="img"></canvas><p id="leftInfo"></p></div>
-    <div><select id="rightView" data-label="Right view" aria-label="右侧机位"></select><canvas id="rightFace" role="img"></canvas><p id="rightInfo"></p></div>
+    <div><select id="leftView" aria-label="左侧机位"></select><canvas id="leftFace" role="img"></canvas><p class="metrics" id="leftInfo"></p></div>
+    <div><select id="rightView" aria-label="右侧机位"></select><canvas id="rightFace" role="img"></canvas><p class="metrics" id="rightInfo"></p></div>
   </div>
-  <p class="hint" data-en="The two views use the same synthetic face. No participant images are shown.">两侧使用同一个合成人脸模型，仅演示机位差异。</p>
+  <p class="hint">点云仅用于示意拍摄方向。相机图标表示该机位未绘制具体角度。数量按原始配对视频统计。</p>
 </dialog>
 </body>
 </html>

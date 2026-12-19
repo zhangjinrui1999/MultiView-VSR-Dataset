@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MultiView VSR · Multi-View Chinese Lipreading Dataset</title>
+  <meta name="description" content="Explore 140,850 labeled clips from 20,122 recordings of 59 speakers. Compare seven views, inspect character timing and choose a train/test split.">
+  <link rel="alternate" hreflang="zh-CN" href="https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh">
+  <link rel="alternate" hreflang="en" href="https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html">
+  <script>
+    // Keep old language links and section anchors working.
+    const requested=new URLSearchParams(location.search).get('lang');
+    const zhPage=document.documentElement.lang==='zh-CN';
+    const auto=zhPage && !requested && location.pathname.endsWith('/') && navigator.language.toLowerCase().startsWith('en');
+    if(zhPage && (requested==='en'||auto)) location.replace('en.html'+location.hash);
+    if(!zhPage && requested==='zh') location.replace('./?lang=zh'+location.hash);
+  </script>
+  <meta name="theme-color" content="#fbfcff">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css?v=85e5910fff">
+  <script defer src="assets/main.js?v=61cc4b6c69"></script>
+</head>
+<body id="overview">
+<svg xmlns="http://www.w3.org/2000/svg" class="glyphs" aria-hidden="true">
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.35 11.35 0 0 0-3.59 22.12c.57.1.78-.25.78-.55v-2.1c-3.16.69-3.83-1.33-3.83-1.33-.52-1.31-1.26-1.66-1.26-1.66-1.04-.7.08-.69.08-.69 1.14.08 1.75 1.17 1.75 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.73.4-1.23.72-1.51-2.52-.28-5.17-1.26-5.17-5.61 0-1.24.44-2.25 1.17-3.04-.12-.28-.51-1.44.11-3 0 0 .96-.3 3.12 1.16a10.9 10.9 0 0 1 5.69 0C17.04 5.34 18 5.65 18 5.65c.62 1.56.23 2.72.11 3 .73.79 1.17 1.8 1.17 3.04 0 4.36-2.66 5.32-5.19 5.61.41.35.77 1.04.77 2.1v3.07c0 .3.21.66.78.55A11.35 11.35 0 0 0 12 .9Z"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="lang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5C6 8 6 16 12 21.5c6-5.5 6-13.5 0-19Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 19 12 6 20Z" fill="currentColor"/></symbol>
+  <symbol id="compare" viewBox="0 0 24 24"><path d="M10 5H3v14h7M14 5h7v14h-7M12 2v20"/></symbol>
+</svg>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#overview"><img src="assets/icon.svg" alt="">MultiView VSR</a>
+    <nav aria-label="Main navigation">
+      <a href="#samples">Samples</a>
+      <a href="#views">Views</a>
+      <a href="#statistics">Statistics</a>
+      <a href="#splits">Splits</a>
+      <a href="#quality">Quality</a>
+      <a href="#access">Access</a>
+    </nav>
+    <div class="utility">
+      <a id="langBtn" href="index.html?lang=zh" hreflang="zh-CN" lang="zh-CN"><svg class="icon"><use href="#lang"/></svg><span>简体中文</span></a>
+      <a class="git" href="https://github.com/zhangjinrui1999/MultiView-VSR-Dataset" aria-label="GitHub"><svg class="icon"><use href="#github"/></svg><span>GitHub</span></a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="wrap hero" aria-labelledby="name">
+    <div class="intro">
+      <div class="eyebrow"><span></span>Visual Speech Recognition</div>
+      <h1 id="name">MultiView <em>VSR</em></h1>
+      <p class="subtitle">Multi-View Chinese Lipreading Dataset</p>
+      <p class="lead">Compare the same Chinese utterance from up to seven views. Each labeled clip pairs a 256 × 256 head video with a 96 × 96 lower-face video and character-level timestamps.</p>
+      <div class="actions">
+        <a class="primary" href="#samples"><svg class="icon"><use href="#play"/></svg><span>View clips</span></a>
+        <a class="secondary" href="#views"><span>Explore views</span><svg class="icon"><use href="#next"/></svg></a>
+      </div>
+    </div>
+    <figure class="instrument">
+      <div class="graph">
+        <svg class="orbit" viewBox="0 0 540 390" fill="none" aria-hidden="true">
+          <g stroke="#c1d0fa">
+            <circle cx="270" cy="197" r="174" stroke-dasharray="3 6"/>
+            <path d="M9 197h522M270 0v390" stroke-dasharray="3 6"/>
+            <ellipse cx="270" cy="207" rx="248" ry="67" transform="rotate(-14 270 207)" stroke="#92acf1" stroke-dasharray="4 5"/>
+          </g>
+          <path d="M17 38V22h16m474 0h16v16M17 345v16h16m474 0h16v-16" stroke="#8da4d6" stroke-width="1.5"/>
+          <g fill="#456fee"><circle cx="30" cy="252" r="3.5"/><circle cx="507" cy="132" r="3.5"/></g>
+        </svg>
+        <canvas id="heroFace" width="512" height="512" role="img" aria-label="Illustration of a synthetic face"></canvas>
+        <div class="readout"><span id="activeID">l45</span><span class="angle" id="activeYaw">45°</span></div>
+        <div class="tilt"><span>LABELED CLIPS</span> <b id="activeCount">20,122</b></div>
+      </div>
+      <figcaption>
+        <button type="button" class="circle prev" id="prev" aria-label="Previous view"><svg class="icon"><use href="#next"/></svg></button>
+        <span class="caption" aria-live="polite" id="activeView"></span>
+        <button type="button" class="circle" id="nextView" aria-label="Next view"><svg class="icon"><use href="#next"/></svg></button>
+      </figcaption>
+    </figure>
+  </section>
+  <dl class="wrap stats">
+    <div><dt>Speakers</dt><dd>59</dd></div>
+    <div><dt>Recording groups</dt><dd>20,122</dd></div>
+    <div><dt>Labeled clips</dt><dd>140,850</dd></div>
+    <div><dt>Groups with all seven views</dt><dd>99.98%</dd></div>
+  </dl>
+  <section class="wrap block" id="samples" aria-labelledby="sampleTitle">
+    <div class="eyebrow"><span></span>Sample clips</div>
+    <div class="sectionHead">
+      <h2 id="sampleTitle">Lip movements, frame by frame</h2>
+      <div class="filters sampleSpeeds" role="group" aria-label="Playback speed">
+        <button type="button" data-rate="0.25" aria-pressed="false">0.25×</button>
+        <button type="button" data-rate="0.5" aria-pressed="false">0.5×</button>
+        <button type="button" data-rate="1" aria-pressed="true">1×</button>
+      </div>
+    </div>
+    <p class="hint">Play each clip at its original speed or in slow motion. Step through the frames to see when the lips meet and part.</p>
+    <div class="sampleGrid">
+      <div class="sampleClip" role="group" aria-labelledby="clip01">
+        <div class="sampleHead"><h3 id="clip01">Clip 01</h3><span></span></div>
+        <video poster="assets/samples/01.jpg" src="assets/samples/01.mp4" aria-labelledby="clip01" controls muted loop playsinline preload="auto"></video>
+      </div>
+      <div class="sampleClip" role="group" aria-labelledby="clip02">
+        <div class="sampleHead"><h3 id="clip02">Clip 02</h3><span></span></div>
+        <video poster="assets/samples/02.jpg" src="assets/samples/02.mp4" aria-labelledby="clip02" controls muted loop playsinline preload="auto"></video>
+      </div>
+      <div class="sampleClip" role="group" aria-labelledby="clip03">
+        <div class="sampleHead"><h3 id="clip03">Clip 03</h3><span></span></div>
+        <video poster="assets/samples/03.jpg" src="assets/samples/03.mp4" aria-labelledby="clip03" controls muted loop playsinline preload="auto"></video>
+      </div>
+      <div class="sampleClip" role="group" aria-labelledby="clip04">
+        <div class="sampleHead"><h3 id="clip04">Clip 04</h3><span></span></div>
+        <video poster="assets/samples/04.jpg" src="assets/samples/04.mp4" aria-labelledby="clip04" controls muted loop playsinline preload="auto"></video>
+      </div>
+    </div>
+    <p class="viewNote">These four excerpts are shown independently. Each shows only the mouth in grayscale. Audio and recording metadata have been removed.</p>
+    <template id="sampleControls">
+      <div class="sampleControls">
+        <input type="range" min="1" max="1" value="1" step="1">
+        <div>
+          <button type="button" class="stepBack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
+          <button type="button" class="toggleClip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5 19 12 7 19Z"/><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+          <button type="button" class="stepNext"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+        </div>
+      </div>
+    </template>
+  </section>
+  <section class="wrap block" id="views" aria-labelledby="viewsHeading">
+    <div class="eyebrow"><span></span>Camera views</div>
+    <div class="sectionHead">
+      <h2 id="viewsHeading">Seven views of Chinese speech</h2>
+      <div class="filters" role="group" aria-label="Filter views by audio availability">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="audio" aria-pressed="false">Some audio</button>
+        <button data-filter="silent" aria-pressed="false">No audio</button>
+      </div>
+    </div>
+    <p class="hint">Select a camera to compare two views and their clip counts. The point clouds are illustrations. Of 20,122 recordings, 20,118 have all seven views. The other four lack a z45 video.</p>
+    <div class="gallery" id="gallery"></div>
+    <noscript>See the English README for counts by camera. Enable JavaScript to compare views.</noscript>
+    <p class="viewNote">Only 15,716 source clips (11.16%) contain AAC audio. They come from six speakers in the independent scripts corpus. The public examples are silent.</p>
+    <article class="alignment" id="alignment">
+      <div>
+        <h3>How do you find the same character in two views?</h3>
+        <p>For each view, find the midpoint of the character’s annotated interval. Select the frame with the nearest presentation timestamp (PTS). In this example, the frames for 大 differ by 440 ms. Matching frame numbers alone can select different characters.</p>
+        <button type="button" data-pair="1,2"><span>Compare l45 and z</span><svg class="icon"><use href="#compare"/></svg></button>
+      </div>
+      <figure class="timeline">
+        <div class="timeAxis" aria-hidden="true"><span>1,400</span><span>1,600</span><span>1,800</span><span>2,000</span></div>
+        <div class="timeTrack" style="--pos:13.333333%"><code>l45</code><div><b lang="zh-CN">大</b></div><strong>1,480 ms</strong></div>
+        <div class="timeTrack" style="--pos:86.666667%"><code>z</code><div><b lang="zh-CN">大</b></div><strong>1,920 ms</strong></div>
+        <figcaption>Frame PTS for 大 in one recording (ms)</figcaption>
+      </figure>
+    </article>
+  </section>
+  <section class="wrap block" id="statistics" aria-labelledby="statsHeading">
+    <div class="eyebrow"><span></span>Dataset statistics</div>
+    <div class="sectionHead"><h2 id="statsHeading">Recordings, clips and text</h2></div>
+    <p class="hint">Files with the same speaker and filename across views form one recording. A labeled clip is one view paired with a JSON annotation. The head and lower-face crops count as a single clip.</p>
+    <div class="counts">
+      <div>
+        <h3>Recordings by corpus</h3>
+        <div class="distribution" aria-hidden="true">
+          <i style="flex:11697"></i><i style="flex:5281"></i><i style="flex:3144"></i>
+        </div>
+        <table>
+          <thead><tr><th scope="col">Corpus</th><th scope="col">Recordings</th><th scope="col">Share</th><th scope="col">Clips</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><i></i><span>General</span></th><td>11,697</td><td>58.13%</td><td>81,879</td></tr>
+            <tr><th scope="row"><i></i><span>Safety</span></th><td>5,281</td><td>26.24%</td><td>36,967</td></tr>
+            <tr><th scope="row"><i></i><span>Independent scripts</span></th><td>3,144</td><td>15.62%</td><td>22,004</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td>20,122</td><td>100%</td><td>140,850</td></tr></tfoot>
+        </table>
+      </div>
+      <div class="descriptions">
+        <article>
+          <h3>One reference script per recording</h3>
+          <p>Taking the most frequent reference script across views gives 20,122 distinct scripts, 82,065 sentences and 520,804 non-whitespace characters. Segmentation with jieba 0.42.1 yields 27,160 distinct words.</p>
+        </article>
+        <article>
+          <h3>Annotations across all views</h3>
+          <p>The 140,850 JSON files contain 574,412 sentence annotations and 3,627,983 characters with start and end times in milliseconds. Each crop type contains 26,574,926 frames at 25 fps.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block" id="splits" aria-labelledby="splitsHeading">
+    <div class="eyebrow"><span></span>Train &amp; test</div>
+    <div class="sectionHead">
+      <h2 id="splitsHeading">Four ways to split the data</h2>
+    </div>
+    <p class="hint">Each 9∶1 split keeps all views of a recording together. Training uses 18,110 recordings (126,766 clips) and testing uses 2,012 recordings (14,084 clips). Every test recording has all seven views.</p>
+    <table class="splitTable">
+      <thead><tr>
+        <th scope="col">Split and research question</th>
+        <th scope="col"><span>Speakers</span><small>Train / test</small></th>
+        <th scope="col">Test vocabulary coverage</th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row"><b>A</b><span>Generalization to unseen speakers</span></th><td>52 / 7</td><td><div><i style="--value:81.77%"></i>81.77%</div></td></tr>
+        <tr><th scope="row"><b>B</b><span>Stratification by speaker and corpus</span></th><td>59 / 59</td><td><div><i style="--value:91.12%"></i>91.12%</div></td></tr>
+        <tr><th scope="row"><b>C</b><span>Covering more training words in the test set</span></th><td>59 / 59</td><td><div><i style="--value:80.57%"></i>80.57%</div></td></tr>
+        <tr><th scope="row"><b>D</b><span>New scripts with familiar words</span></th><td>59 / 59</td><td><div><i style="--value:100%"></i>100%</div></td></tr>
+      </tbody>
+    </table>
+    <p class="hint coverage">Coverage measures the share of distinct test words also seen in training. It measures vocabulary overlap. Recognition accuracy is evaluated separately. Only split A has no speakers in common between training and testing.</p>
+    <div id="research" class="interpret">
+      <article>
+        <h3>Why choose C for vocabulary breadth?</h3>
+        <p>Change the denominator to the training vocabulary. The test scripts in C contain 42.57% of the distinct training words, the highest share of the four splits.</p>
+      </article>
+      <article>
+        <h3>What is new when every word is familiar?</h3>
+        <p>In D, all 4,839 distinct test words occur in training. Coverage falls to 76.77% for consecutive word pairs and 50.96% for triples.</p>
+      </article>
+    </div>
+  </section>
+  <section class="wrap block divide" id="quality">
+    <div>
+      <div class="eyebrow"><span></span>Data quality</div>
+      <h2>Reading and checking samples</h2>
+      <p class="detail">Counts cover 59 speakers retained after deduplication. The paired set excludes 35 videos without labels and four labels without videos.</p>
+    </div>
+    <div class="checks">
+      <details open>
+        <summary>How are images and labels stored?</summary>
+        <p>LMDB stores each frame as WebP alongside labels and metadata. Within a view, the 256 × 256 head frames and 96 × 96 lower-face frames share frame indices and PTS. Audio, where available, must be read from the MP4.</p>
+        <dl class="schema">
+          <div><dt><code>sentences[].reference_text</code></dt><dd>Reference script</dd></div>
+          <div><dt><code>sentences[].text</code></dt><dd>View-specific sentence</dd></div>
+          <div><dt><code>chars[].start / end</code></dt><dd>Character times (ms)</dd></div>
+        </dl>
+      </details>
+      <details>
+        <summary>Which recordings stay in training?</summary>
+        <p>All 296 recordings flagged for review stay in training. Reasons include missing views, possible numbering errors, timing offsets and script differences.</p>
+      </details>
+      <details>
+        <summary>Where do sentence labels extend past the video?</summary>
+        <p>The final sentence extends past the video in 214 clips from 181 recordings. The test sets of A, B, C and D contain 0, 14, 21 and 10 of these clips respectively.</p>
+      </details>
+      <details>
+        <summary>How are lower-face crops checked?</summary>
+        <p>Automated checks flagged 2,451 clips for possible occlusion, tracking issues or lips leaving the frame. Of these, 533 have high priority and 1,918 have standard priority. These flags are independent of recording-level checks.</p>
+      </details>
+    </div>
+  </section>
+  <section class="wrap block divide" id="access">
+    <div><div class="eyebrow"><span></span>Data access</div>
+    <h2>Dataset availability</h2></div>
+    <div><p class="detail">This site provides documentation, a camera comparison and four processed previews. The repository does not distribute source recordings, per-clip annotations, LMDB files or split manifests.</p>
+    <a class="repo" id="readme" href="https://github.com/zhangjinrui1999/MultiView-VSR-Dataset/blob/main/README.md"><span>Read the dataset overview</span><svg class="icon"><use href="#out"/></svg></a>
+    <a class="repo" href="https://github.com/zhangjinrui1999/MultiView-VSR-Dataset"><svg class="icon"><use href="#github"/></svg> MultiView-VSR-Dataset <svg class="icon"><use href="#out"/></svg></a></div>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#overview"><img src="assets/icon.svg" alt="">MultiView VSR</a><a href="#overview"><span>Back to top</span> ↑</a></footer>
+<dialog id="comparison" aria-labelledby="compareTitle">
+  <div class="dialogTop">
+    <h2 id="compareTitle">Compare camera views</h2>
+    <button id="dismiss" type="button" class="circle" aria-label="Close comparison"><svg class="icon"><use href="#close"/></svg></button>
+  </div>
+  <div class="pair">
+    <div><select id="leftView" aria-label="Left view"></select><canvas id="leftFace" role="img"></canvas><p class="metrics" id="leftInfo"></p></div>
+    <div><select id="rightView" aria-label="Right view"></select><canvas id="rightFace" role="img"></canvas><p class="metrics" id="rightInfo"></p></div>
+  </div>
+  <p class="hint">Point clouds illustrate viewing directions. A camera icon indicates a view without an illustrated angle. Counts refer to source clips.</p>
+</dialog>
+</body>
+</html>

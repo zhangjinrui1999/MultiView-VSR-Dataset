@@ -223,3 +223,151 @@ dialog h2{font-size:25px}
   .sampleHead h3,.sampleHead span{font-size:11px}
   .sampleControls button{width:32px;height:32px}
 }
+
+/* Navigation and camera comparison */
+nav{gap:clamp(14px,2vw,32px)}
+nav a{white-space:nowrap}
+#langBtn{gap:6px;white-space:nowrap;font-weight:600;color:var(--blue)}
+#langBtn:hover{text-decoration:underline;text-underline-offset:4px}
+#langBtn .icon{width:17px}
+.lead{max-width:30em}
+:lang(en) .lead{max-width:31em}
+.frame strong{line-height:1.4;font-weight:600;letter-spacing:0;font-size:16px;font-family:inherit}
+.viewType{font-variant-numeric:tabular-nums}
+.tilt{flex-direction:column;align-items:flex-end;gap:5px;font-size:11px}
+.tilt b{letter-spacing:-.025em}
+.pair p{margin-top:12px}
+.pair select{font-size:15px}
+.pair canvas{max-width:min(100%,32vh)}
+.pair .metrics{padding:0;display:flex;justify-content:space-evenly;gap:8px;flex-wrap:wrap}
+.metrics span{font-size:12px;color:var(--gray)}
+.metrics b{display:block;font:600 16px/1.6 var(--mono);color:var(--ink)}
+#views>.hint,#splits>.hint,#statistics>.hint{max-width:82ch}
+.alignment{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:34px 38px;background:#eef3ff;border-radius:16px;margin-top:38px}
+.alignment p,.counts p,.checks p,.interpret p{font-size:15px;line-height:1.85;color:var(--gray);margin-top:10px;text-wrap:pretty}
+.alignment button{display:inline-flex;gap:8px;align-items:center;color:var(--blue);margin-top:18px;font-size:14px;font-weight:600}
+.alignment button:hover{text-decoration:underline;text-underline-offset:4px}
+.alignment .icon{width:16px}
+.timeline{font:14px var(--mono);--begin:46px;--end:88px;--gap:10px}
+.timeAxis{display:flex;justify-content:space-between;margin-left:calc(var(--begin) + var(--gap) - 2.5ch);margin-right:calc(var(--end) + var(--gap) - 2.5ch);font-size:12px;color:var(--gray)}
+.timeTrack{display:grid;align-items:center;grid-template-columns:var(--begin) 1fr var(--end);gap:var(--gap);padding:12px 0}
+.timeTrack code{font-family:var(--mono);text-align:left;font-weight:bold}
+.timeTrack strong{font-weight:500;text-align:right;white-space:nowrap}
+.timeTrack div{position:relative;height:34px;background:linear-gradient(to bottom,transparent 49%,#98afe2 49% 53%,transparent 53%),repeating-linear-gradient(to right,#a7bce5 0 1px,transparent 1px calc(100% / 15)) left center/100% 9px no-repeat;border-right:1px solid transparent}
+.timeTrack div:after{content:"";width:1px;height:9px;position:absolute;top:13px;right:-1px;background:#a7bce5}
+.timeTrack b{position:absolute;top:0;left:var(--pos);transform:translateX(-50%);font:600 16px/34px sans-serif;width:34px;text-align:center;color:white;border-radius:50%;background:#2353e1;z-index:1}
+.timeline figcaption{color:var(--gray);font:13px/1.6 Inter,Arial,sans-serif;text-align:center;margin-top:11px}
+.counts,.interpret{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:36px}
+.counts{align-items:start}
+.distribution{display:flex;width:100%;height:15px;border-radius:5px;gap:3px;overflow:hidden;margin:24px 0 14px}
+.counts i{background:#2453e1}
+.distribution i:nth-of-type(2),.counts tr:nth-child(2) i{background:#7ca6fd}
+.distribution i:nth-of-type(3),.counts tr:nth-child(3) i{background:#ec6747}
+.counts th i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:9px;vertical-align:1px}
+table{width:100%;border-collapse:collapse;line-height:1.55;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:13px 0;text-align:right}
+th{font-weight:500}
+th:first-child{text-align:left}
+thead th{font-size:14px;color:var(--gray);font-weight:500;vertical-align:bottom}
+tfoot th,tfoot td{border:0;font-weight:600}
+.descriptions article+article{margin-top:22px;border-top:1px solid var(--rule);padding-top:22px}
+.splitTable{margin:20px 0}
+.splitTable th,.splitTable td{padding:15px 0}
+.splitTable th:nth-child(2),.splitTable td:nth-child(2){text-align:center;width:22%}
+.splitTable th:last-child,.splitTable td:last-child{width:33%}
+.splitTable small{font-size:inherit;margin-left:.45em}
+.splitTable th b{font:600 16px var(--mono);color:var(--blue);margin-right:1.5em}
+.splitTable td div{display:grid;grid-template-columns:1fr 8ch;align-items:center;gap:16px}
+.splitTable i{height:8px;border-radius:4px;background:linear-gradient(to right,#3262e4 var(--value),#e3eafa var(--value))}
+.coverage{font-size:14px}
+.interpret article{padding-left:22px;border-left:2px solid #95b1f7}
+.interpret h3,.checks summary{font-size:18px}
+.checks details{border-bottom:1px solid var(--rule)}
+.checks details:last-child{border:0}
+.checks summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;list-style:none;line-height:1.55;font-weight:600;padding-block:18px}
+.checks details:first-child summary{padding-top:0}
+.checks summary::-webkit-details-marker{display:none}
+.checks summary:after{content:'+';color:var(--blue);font:24px var(--mono)}
+.checks details[open] summary:after{content:'−'}
+.checks p{margin:0 0 20px}
+.schema{display:grid;gap:10px;margin-bottom:24px}
+.schema div{display:flex;justify-content:space-between;gap:5px 14px;flex-wrap:wrap}
+.schema code{color:#1944bb;font:14px/1.65 var(--mono)}
+.schema dd{color:var(--gray);font-size:14px;line-height:1.65;letter-spacing:0;font-weight:400}
+#access .detail{max-width:unset}
+@media(max-width:1080px){
+  .nav{gap:12px}
+  .utility{gap:12px}
+  .git{padding-left:12px}.git span{display:none}
+  nav{gap:16px}
+  .alignment{gap:4%;padding:26px}
+}
+@media(max-width:950px){
+  .nav{flex-wrap:wrap;padding-top:12px;gap:6px}
+  nav{order:3;width:100%;justify-content:space-between;gap:8px}
+  .counts{gap:4%}
+  .alignment{grid-template-columns:1fr;gap:32px}
+  .timeline{width:min(100%,580px);margin:auto}
+  .splitTable small{display:block;margin:0}
+  .counts th:first-child{max-width:110px;padding-right:6px}
+  table,thead th{font-size:14px}
+}
+@media(max-width:780px){
+  .counts,.interpret{grid-template-columns:1fr;gap:28px}
+  .counts th:first-child{max-width:150px}
+  .splitTable td div{display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px}
+  .splitTable th:last-child,.splitTable td:last-child{width:27%}
+  .splitTable i{width:100%}
+  .splitTable th b{margin-right:.7em}
+  .splitTable tbody th{padding-left:2em;text-indent:-2em}
+  .splitTable th:first-child{padding-right:1em}
+  .splitTable th:nth-child(2),.splitTable td:nth-child(2){width:24%}
+  .alignment{padding:24px}
+  .tilt{font-size:10px;gap:2px}
+  .tilt b{font-size:14px}
+  .frame strong{font-size:15px}
+  .checks details:first-child summary{padding-top:8px}
+}
+@media(max-width:580px){
+  nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6px;margin:4px 0 9px}
+  nav a{text-align:center;font-size:13px;padding:8px 0}
+  nav a:nth-child(3n+1){text-align:left}
+  nav a:nth-child(3n){text-align:right}
+  .stats dd{font-size:clamp(26px,7.8vw,34px)}
+  .stats dt{font-size:12px}
+  #langBtn{font-size:13px}
+  .alignment{padding:20px 16px}
+  .timeline{--begin:24px;--end:58px;--gap:8px;font-size:11px}
+  .timeAxis{font-size:10px}
+  .timeTrack{padding:8px 0}
+  .timeTrack b{width:28px;line-height:28px;top:3px;font-size:14px}
+  .timeline figcaption{font-size:12px}
+  .counts,.interpret{margin-top:26px}
+  .counts th:first-child{max-width:100px}
+  .counts th i{width:7px;height:7px;margin-right:6px}
+  .counts th,.counts td{padding:12px 0}
+  table,thead th{font-size:13px}
+  .splitTable th:first-child{padding-right:6px}
+  .splitTable th:nth-child(2),.splitTable td:nth-child(2){width:26%}
+  .splitTable th:last-child,.splitTable td:last-child{width:29%}
+  .splitTable th b{font-size:14px}
+  .splitTable thead th{font-size:12px}
+  .filters button{min-width:56px}
+  .pair .metrics{display:grid;gap:6px}
+  .pair select{font-size:12px}
+  .intro .secondary{padding-left:10px;padding-right:10px}
+}
+@media(max-width:380px){
+  .brand{font-size:16px}
+  .brand img{width:26px;height:26px}
+  #langBtn .icon{display:none}
+  nav{column-gap:0}
+  nav a{font-size:12px}
+  .actions{gap:7px}
+  .actions a{gap:5px;font-size:12px;padding-inline:9px}
+  .counts th i{display:none}
+  .counts th:first-child{max-width:68px}
+  table,thead th{font-size:12px}
+  .timeAxis{font-size:9px}
+  .alignment{padding-inline:12px}
+}

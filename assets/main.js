@@ -1,8 +1,14 @@
 /* The surface is a mathematical illustration. No scans, recordings or measurements
    of speakers are used. X is lateral, Y points down and Z is anterior. */
+// View code, schematic yaw and tilt, names, labeled clips, frames and clips with AAC.
 const views = [
-  ['H0',0,0], ['H30',30,0], ['H45',45,0], ['H60',60,0], ['H75',75,0],
-  ['E0',0,15], ['E45',45,15]
+  ['l90',90,0,'左侧 90°','Left 90°',20122,3790564,0],
+  ['l45',45,0,'左侧 45°','Left 45°',20122,3779377,3144],
+  ['z',0,0,'正面','Frontal',20122,3810699,3144],
+  ['r45',-45,0,'右侧 45°','Right 45°',20122,3794773,3144],
+  ['r90',-90,0,'右侧 90°','Right 90°',20122,3811284,0],
+  ['z45',null,null,'附加机位','Additional view',20118,3795078,3140],
+  ['l4545',null,null,'附加机位','Additional view',20122,3793151,3144]
 ];
 const rad = Math.PI / 180;
 const sq = x => x*x;
@@ -128,37 +134,59 @@ function renderFace(canvas,idx,mini=false){
 
 // Page interactions
 const byId=id=>document.getElementById(id);
-const textNodes=[...document.querySelectorAll('[data-en]')];
-const labels=[...document.querySelectorAll('[data-label]')];
-textNodes.forEach(el=>el.dataset.cn=el.textContent);
-labels.forEach(el=>el.dataset.cnLabel=el.getAttribute('aria-label'));
-let english=(new URLSearchParams(location.search).get('lang') || navigator.language).toLowerCase().startsWith('en');
-let current=2;
+const english=document.documentElement.lang==='en';
 const local=(zh,en)=>english?en:zh;
-const description=i=>{
-  const [,angle,tilt]=views[i];
-  return local('水平 '+angle+'° · 仰角 '+tilt+'°',angle+'° horizontal · '+tilt+'° up');
-};
-function showMainView(index,redraw=true){
-  current=(index+views.length)%views.length;
-  const [id,yaw,tilt]=views[current];
+const label=i=>local(views[i][3],views[i][4]);
+const number=value=>value.toLocaleString('en-US');
+const countText=i=>number(views[i][5])+local(' 段',' clips');
+const languageLink=byId('langBtn');
+const other=languageLink.getAttribute('href');
+function preserveSection(){
+  languageLink.setAttribute('href',other+location.hash);
+}
+preserveSection();
+window.addEventListener('hashchange',preserveSection);
+
+let current=1;
+const sequence=views.map((_,i)=>i).filter(i=>views[i][1]!==null);
+function showMainView(position){
+  current=(position+sequence.length)%sequence.length;
+  const i=sequence[current];
+  const [id,yaw]=views[i];
   byId('activeID').textContent=id;
-  byId('activeYaw').textContent=yaw+'°';
-  byId('activeTilt').textContent=tilt+'°';
-  byId('activeView').textContent=local('机位示意','Illustration')+'  ·  '+id+'  /  '+(tilt?local('仰拍','Upward'):local('平视','Level'));
-  byId('heroFace').setAttribute('aria-label',local('合成人脸示意，','Synthetic face, ')+description(current));
-  if(redraw) renderFace(byId('heroFace'),current);
+  byId('activeYaw').textContent=Math.abs(yaw)+'°';
+  byId('activeCount').textContent=number(views[i][5]);
+  byId('activeView').textContent=local('机位示意','Illustration')+' · '+label(i);
+  byId('heroFace').setAttribute('aria-label',local('合成人脸示意，','Synthetic face, ')+label(i));
+  renderFace(byId('heroFace'),i);
 }
 byId('prev').addEventListener('click',()=>showMainView(current-1));
 byId('nextView').addEventListener('click',()=>showMainView(current+1));
 const gallery=byId('gallery');
 const pop=byId('comparison');
-const cards=views.map(([id,yaw,tilt],i)=>{
+function drawView(canvas,i,mini=false){
+  if(views[i][1]!==null){renderFace(canvas,i,mini);return;}
+  // For views without confirmed geometry, show a camera symbol only.
+  canvas.width=canvas.height=300;
+  const c=canvas.getContext('2d');
+  c.strokeStyle='#2c58bf';
+  c.lineWidth=4;
+  c.beginPath();
+  c.moveTo(61,104);c.lineTo(103,104);c.lineTo(119,78);c.lineTo(181,78);
+  c.lineTo(197,104);c.lineTo(239,104);c.quadraticCurveTo(254,104,254,119);
+  c.lineTo(254,211);c.quadraticCurveTo(254,226,239,226);c.lineTo(61,226);
+  c.quadraticCurveTo(46,226,46,211);c.lineTo(46,119);c.quadraticCurveTo(46,104,61,104);c.stroke();
+  c.beginPath();c.arc(150,164,43,0,Math.PI*2);c.stroke();
+  c.beginPath();c.arc(219,130,6,0,Math.PI*2);c.fillStyle='#ec6747';c.fill();
+}
+const cards=views.map(([id,yaw,tilt,zh,en,clips,frames,audio],i)=>{
   const el=document.createElement('button');
   el.className='frame';
-  el.dataset.type=tilt?'up':'level';
-  el.innerHTML='<span class="code">'+id+'</span><svg class="icon"><use href="#out"/></svg><canvas aria-hidden="true"></canvas><strong>'+yaw+'°</strong><span class="viewType"></span>';
-  el.addEventListener('click',()=>compare(i===0?2:(i===6?2:0),i));
+  el.type='button';
+  el.dataset.type=audio?'audio':'silent';
+  el.setAttribute('aria-label',local('对比机位 ','Compare view ')+id+', '+label(i)+', '+countText(i));
+  el.innerHTML='<span class="code">'+id+'</span><svg class="icon"><use href="#out"/></svg><canvas aria-hidden="true"></canvas><strong>'+label(i)+'</strong><span class="viewType">'+countText(i)+'</span>';
+  el.addEventListener('click',()=>compare(i===2?1:2,i));
   gallery.appendChild(el);
   return el;
 });
@@ -169,13 +197,19 @@ filters.forEach(filter=>filter.addEventListener('click',()=>{
   cards.forEach(el=>el.hidden=type!=='all'&&type!==el.dataset.type);
 }));
 const selects=['left','right'].map(side=>byId(side+'View'));
+selects.forEach(select=>{
+  views.forEach(([id],i)=>select.add(new Option(id+' · '+label(i),String(i))));
+  select.addEventListener('change',updatePair);
+});
 function updatePair(){
   ['left','right'].forEach((side,k)=>{
     const i=Number(selects[k].value);
     const display=byId(side+'Face');
-    renderFace(display,i);
-    byId(side+'Info').textContent=description(i);
-    display.setAttribute('aria-label',views[i][0]+' · '+description(i));
+    const [id,,,,,clips,frames,audio]=views[i];
+    drawView(display,i);
+    display.setAttribute('aria-label',id+' · '+label(i));
+    const metrics=[[local('配对视频','Clips'),clips],[local('帧数','Frames'),frames],[local('含音轨','With AAC'),audio]];
+    byId(side+'Info').innerHTML=metrics.map(([title,v])=>'<span>'+title+'<b>'+number(v)+'</b></span>').join('');
     Array.from(selects[k].options).forEach((opt,j)=>opt.disabled=j===Number(selects[1-k].value));
   });
 }
@@ -185,41 +219,14 @@ function compare(a,b){
   updatePair();
   pop.showModal();
 }
-selects.forEach(select=>select.addEventListener('change',updatePair));
 byId('dismiss').addEventListener('click',()=>pop.close());
 pop.addEventListener('click',e=>{
   const rect=pop.getBoundingClientRect();
   if(e.target===pop && (e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))pop.close();
 });
 document.querySelectorAll('[data-pair]').forEach(btn=>btn.addEventListener('click',()=>compare(...btn.dataset.pair.split(',').map(Number))));
-function translate(){
-  document.documentElement.lang=local('zh-CN','en');
-  document.title='MultiView VSR · '+local('中文多视角唇语数据集','Chinese Multi-View Lipreading Dataset');
-  textNodes.forEach(el=>el.textContent=local(el.dataset.cn,el.dataset.en));
-  labels.forEach(el=>el.setAttribute('aria-label',local(el.dataset.cnLabel,el.dataset.label)));
-  byId('readme').href='https://github.com/zhangjinrui1999/MultiView-VSR-Dataset/blob/main/'+local('README.zh-CN.md','README.md');
-  selects.forEach(select=>{
-    select.replaceChildren();
-    views.forEach(([id],i)=>select.add(new Option(id+' · '+(views[i][2]?local('仰拍','Upward'):local('平视','Level')),String(i))));
-  });
-  cards.forEach((el,i)=>{
-    el.setAttribute('aria-label',local('对比机位 ','Compare view ')+views[i][0]+', '+description(i));
-    el.querySelector('.viewType').textContent=views[i][2]?local('仰拍 15°','15° up'):local('平视','Level');
-  });
-  showMainView(current,false);
-}
-byId('langBtn').addEventListener('click',()=>{
-  english=!english;
-  translate();
-  if(location.protocol==='https:'||location.protocol==='http:'){
-    const url=new URL(location.href);
-    url.searchParams.set('lang',english?'en':'zh');
-    history.replaceState(null,'',url);
-  }
-});
-translate();
 showMainView(current);
-cards.forEach((el,i)=>renderFace(el.querySelector('canvas'),i,true));
+cards.forEach((el,i)=>drawView(el.querySelector('canvas'),i,true));
 
 // Each sample is a separate, constant-frame-rate excerpt.
 (() => {
@@ -300,7 +307,6 @@ cards.forEach((el,i)=>renderFace(el.querySelector('canvas'),i,true));
       back.addEventListener('click',()=>seek(frame===1?count:frame-1));
       next.addEventListener('click',()=>seek(frame===count?1:frame+1));
       range.addEventListener('input',()=>seek(Number(range.value)));
-      byId('langBtn').addEventListener('click',update);
       update();
       if(!video.paused) tick();
     }
