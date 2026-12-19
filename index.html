@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MultiView VSR · 中文多视角唇语数据集</title>
+  <meta name="description" content="Seven synchronized views of Chinese visual speech. Explore camera angles, everyday dialogue and research questions in MultiView VSR. 七个同步机位记录同一次发音。">
+  <meta name="theme-color" content="#fbfcff">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/main.js"></script>
+</head>
+<body id="overview">
+<svg xmlns="http://www.w3.org/2000/svg" class="glyphs" aria-hidden="true">
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.35 11.35 0 0 0-3.59 22.12c.57.1.78-.25.78-.55v-2.1c-3.16.69-3.83-1.33-3.83-1.33-.52-1.31-1.26-1.66-1.26-1.66-1.04-.7.08-.69.08-.69 1.14.08 1.75 1.17 1.75 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.73.4-1.23.72-1.51-2.52-.28-5.17-1.26-5.17-5.61 0-1.24.44-2.25 1.17-3.04-.12-.28-.51-1.44.11-3 0 0 .96-.3 3.12 1.16a10.9 10.9 0 0 1 5.69 0C17.04 5.34 18 5.65 18 5.65c.62 1.56.23 2.72.11 3 .73.79 1.17 1.8 1.17 3.04 0 4.36-2.66 5.32-5.19 5.61.41.35.77 1.04.77 2.1v3.07c0 .3.21.66.78.55A11.35 11.35 0 0 0 12 .9Z"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="lang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5C6 8 6 16 12 21.5c6-5.5 6-13.5 0-19Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="compare" viewBox="0 0 24 24"><path d="M10 5H3v14h7M14 5h7v14h-7M12 2v20"/></symbol>
+</svg>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#overview"><img src="assets/icon.svg" alt="">MultiView VSR</a>
+    <nav aria-label="主导航" data-label="Main navigation">
+      <a href="#overview" data-en="Overview">概览</a>
+      <a href="#views" data-en="Camera views">机位对比</a>
+      <a href="#research" data-en="Research">研究方向</a>
+      <a href="#access" data-en="Data access">数据获取</a>
+    </nav>
+    <div class="utility">
+      <button id="langBtn" type="button"><svg class="icon"><use href="#lang"/></svg><span data-en="中文">EN</span></button>
+      <a class="git" href="https://github.com/zhangjinrui1999/MultiView-VSR-Dataset" aria-label="GitHub"><svg class="icon"><use href="#github"/></svg><span>GitHub</span></a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="wrap hero" aria-labelledby="name">
+    <div class="intro">
+      <div class="eyebrow"><span></span>Visual Speech Recognition</div>
+      <h1 id="name">MultiView <em>VSR</em></h1>
+      <p class="subtitle" data-en="Chinese Multi-View Lipreading Dataset">中文多视角唇语数据集</p>
+      <p class="lead" data-en="Seven synchronized cameras capture each utterance. Compare the same lip movement frame by frame, from a frontal view to a 75° side view.">七台相机同步记录同一次发音。从正面到 75° 侧面，逐帧比较同一个唇部动作。</p>
+      <div class="actions">
+        <a class="primary" href="#views"><span data-en="Explore views">探索七个机位</span><svg class="icon"><use href="#next"/></svg></a>
+        <a class="secondary" id="readme" href="https://github.com/zhangjinrui1999/MultiView-VSR-Dataset/blob/main/README.zh-CN.md"><span data-en="Read the overview">阅读数据集说明</span><svg class="icon"><use href="#out"/></svg></a>
+      </div>
+    </div>
+    <figure class="instrument">
+      <div class="graph">
+        <svg class="orbit" viewBox="0 0 540 390" fill="none" aria-hidden="true">
+          <g stroke="#c1d0fa">
+            <circle cx="270" cy="197" r="174" stroke-dasharray="3 6"/>
+            <path d="M9 197h522M270 0v390" stroke-dasharray="3 6"/>
+            <ellipse cx="270" cy="207" rx="248" ry="67" transform="rotate(-14 270 207)" stroke="#92acf1" stroke-dasharray="4 5"/>
+          </g>
+          <path d="M17 38V22h16m474 0h16v16M17 345v16h16m474 0h16v-16" stroke="#8da4d6" stroke-width="1.5"/>
+          <g fill="#456fee"><circle cx="30" cy="252" r="3.5"/><circle cx="507" cy="132" r="3.5"/></g>
+        </svg>
+        <canvas id="heroFace" width="512" height="512" role="img" aria-label="程序生成的人脸点云示意"></canvas>
+        <div class="readout"><span id="activeID">H45</span><span class="angle" id="activeYaw">45°</span></div>
+        <div class="tilt"><span data-en="UPWARD TILT">仰角</span> <b id="activeTilt">0°</b></div>
+      </div>
+      <figcaption>
+        <button type="button" class="circle prev" id="prev" aria-label="上一个机位" data-label="Previous view"><svg class="icon"><use href="#next"/></svg></button>
+        <span class="caption" aria-live="polite" id="activeView"></span>
+        <button type="button" class="circle" id="nextView" aria-label="下一个机位" data-label="Next view"><svg class="icon"><use href="#next"/></svg></button>
+      </figcaption>
+    </figure>
+  </section>
+  <dl class="wrap stats">
+    <div><dt data-en="Synchronized cameras">同步机位</dt><dd>7</dd></div>
+    <div><dt data-en="Speakers">说话人</dt><dd><small>≈</small>100</dd></div>
+    <div><dt data-en="Everyday scenarios">日常对话场景</dt><dd>40</dd></div>
+    <div><dt data-en="Subscenarios per scenario">每个场景的子场景数</dt><dd>10–20</dd></div>
+  </dl>
+  <section class="wrap block" id="views">
+    <div class="eyebrow"><span></span>Camera views</div>
+    <div class="sectionHead">
+      <h2 data-en="One utterance, seven views">同一次发音，七个视角</h2>
+      <div class="filters" role="group" aria-label="筛选机位" data-label="Filter cameras">
+        <button data-filter="all" aria-pressed="true" data-en="All">全部</button>
+        <button data-filter="level" aria-pressed="false" data-en="Level">平视</button>
+        <button data-filter="up" aria-pressed="false" data-en="Upward">仰拍</button>
+      </div>
+    </div>
+    <p class="hint" data-en="Select a view to compare it with another angle. The point clouds are illustrations generated in code.">选择一个机位，与其他角度并排对照。人脸点云为程序生成的示意图。</p>
+    <div class="gallery" id="gallery"></div>
+    <noscript>请启用 JavaScript 使用交互式机位对比。七个机位的详细角度见 README。 Enable JavaScript for the interactive view comparison, or see the camera table in the README.</noscript>
+    <p class="viewNote" data-en="Five cameras record at eye level. Two more look up by 15° from the front and from a 45° angle.">五台相机平视拍摄，另两台分别在正面和水平 45° 方向向上仰拍 15°。</p>
+  </section>
+  <section class="wrap block divide" id="research">
+    <div>
+      <div class="eyebrow"><span></span>Research</div>
+      <h2 data-en="Studying visual speech">多视角唇语研究</h2>
+      <p class="detail" data-en="The dialogue covers 40 everyday scenarios. Scripts draw on material collected online and AI-generated conversations, with no fixed sentence patterns.">录制内容覆盖 40 个日常生活场景。对话脚本取材于网络收集的素材和 AI 生成的对话，句式不固定。</p>
+    </div>
+    <div class="topics">
+      <article><h3 data-en="Which lip movements are harder to see in profile?">从侧面看，哪些唇部动作更难辨认？</h3>
+        <p data-en="Follow the same utterance from 0° to 75° and compare where recognition errors occur across the five level views.">沿五个平视机位，从 0° 到 75° 逐帧查看同一句话，比较不同角度下出现识别错误的发音片段。</p>
+        <button data-pair="0,4">H0 / H75 <svg class="icon"><use href="#compare"/></svg></button>
+      </article>
+      <article><h3 data-en="How does a 15° upward tilt change the view?">仰拍 15° 会怎样改变可见的唇形？</h3>
+        <p data-en="Compare level and upward views at the same horizontal angle. Repeat the comparison at 0° and 45° to isolate the effect of camera tilt.">保持水平角不变，分别对比正面和 45° 方向的平视与仰拍画面，观察仰角对唇形可见性的影响。</p>
+        <button data-pair="0,5">H0 / E0 <svg class="icon"><use href="#compare"/></svg></button>
+        <button data-pair="2,6">H45 / E45 <svg class="icon"><use href="#compare"/></svg></button>
+      </article>
+    </div>
+  </section>
+  <section class="wrap block divide" id="access">
+    <div><div class="eyebrow"><span></span>Data access</div>
+    <h2 data-en="Dataset availability">数据获取</h2></div>
+    <div><p class="detail" data-en="This project shares the dataset description and the interactive camera diagram. Participant recordings and raw samples are not available for download here.">本项目公开数据集介绍和交互式机位示意图。参与者的录制影像和其他原始样本不在此提供下载。</p>
+    <a class="repo" href="https://github.com/zhangjinrui1999/MultiView-VSR-Dataset"><svg class="icon"><use href="#github"/></svg> MultiView-VSR-Dataset <svg class="icon"><use href="#out"/></svg></a></div>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#overview"><img src="assets/icon.svg" alt="">MultiView VSR</a><a href="#overview"><span data-en="Back to top">返回顶部</span> ↑</a></footer>
+<dialog id="comparison" aria-labelledby="compareTitle">
+  <div class="dialogTop">
+    <h2 id="compareTitle" data-en="Compare camera views">机位对比</h2>
+    <button id="dismiss" type="button" class="circle" data-label="Close comparison" aria-label="关闭对比"><svg class="icon"><use href="#close"/></svg></button>
+  </div>
+  <div class="pair">
+    <div><select id="leftView" data-label="Left view" aria-label="左侧机位"></select><canvas id="leftFace" role="img"></canvas><p id="leftInfo"></p></div>
+    <div><select id="rightView" data-label="Right view" aria-label="右侧机位"></select><canvas id="rightFace" role="img"></canvas><p id="rightInfo"></p></div>
+  </div>
+  <p class="hint" data-en="The two views use the same synthetic face. No participant images are shown.">两侧使用同一个合成人脸模型，仅演示机位差异。</p>
+</dialog>
+</body>
+</html>
