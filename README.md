@@ -2,9 +2,17 @@
 
 # MultiView VSR
 
-**English** · [简体中文](README.zh-CN.md) · [Explore the seven views](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/)
+**English** · [简体中文](README.zh-CN.md) · [Watch sample clips](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=en#samples) · [Compare the seven views](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=en#views)
 
 How much of a lip closure can you see from 75°? **MultiView VSR** is a Chinese visual speech recognition dataset that captures each utterance with seven synchronized cameras. The recordings can be aligned frame by frame, so researchers can compare the same lip movement across viewpoints without asking a speaker to repeat it.
+
+## Sample clips
+
+[![Preview of four grayscale clips cropped to the lips](assets/samples/strip.jpg)](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=en#samples)
+
+The [sample viewer](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=en#samples) presents four clips separately. Each shows only the lip region in grayscale at 25 fps. Slow down playback or step through individual frames to see how the lips move.
+
+We removed the audio tracks, backgrounds, original file identifiers and recording metadata. These edits do not guarantee anonymity. The raw recordings remain outside this repository.
 
 ## Speakers and dialogue
 
@@ -31,6 +39,4 @@ The labels below identify the views in the interactive display. Horizontal angle
 
 ## Viewing the project
 
-This repository contains the dataset description and an interactive camera diagram. The point cloud is generated in code. No participant recordings or raw samples are included.
-
-To explore locally, open [index.html](index.html) in a browser from the project folder. No build step is required.
+The [interactive camera diagram](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=en#views) uses a computer-generated point cloud. To explore locally, open [index.html](index.html) in a browser from the project folder. No build step is required.

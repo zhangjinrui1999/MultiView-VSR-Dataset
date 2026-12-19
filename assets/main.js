@@ -220,3 +220,91 @@ byId('langBtn').addEventListener('click',()=>{
 translate();
 showMainView(current);
 cards.forEach((el,i)=>renderFace(el.querySelector('canvas'),i,true));
+
+// Each sample is a separate, constant-frame-rate excerpt.
+(() => {
+  const fps=25;
+  const clips=[...document.querySelectorAll('.sampleClip video')];
+  const speeds=[...document.querySelectorAll('.sampleSpeeds button')];
+  speeds.forEach(button=>button.addEventListener('click',()=>{
+    speeds.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    clips.forEach(video=>{
+      video.defaultPlaybackRate=video.playbackRate=Number(button.dataset.rate);
+    });
+  }));
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden) clips.forEach(video=>video.pause());
+  });
+  clips.forEach(video=>{
+    const card=video.closest('.sampleClip');
+    const counter=card.querySelector('.sampleHead span');
+    const name=card.querySelector('h3');
+    function prepare(){
+      const count=Math.round(video.duration*fps);
+      if(!Number.isFinite(count)||count<2) return;
+      card.append(byId('sampleControls').content.cloneNode(true));
+      video.controls=false;
+      const range=card.querySelector('input');
+      const [back,toggle,next]=card.querySelectorAll('button');
+      range.max=count;
+      let frame=1,animation;
+      function show(index){
+        frame=Math.max(1,Math.min(count,index));
+        range.value=frame;
+        range.setAttribute('aria-valuetext',local('第 '+frame+' 帧，共 '+count+' 帧','Frame '+frame+' of '+count));
+        counter.textContent=String(frame).padStart(2,'0')+' / '+count;
+      }
+      function label(element,action){
+        element.title=action;
+        element.setAttribute('aria-label',name.textContent+' · '+action);
+      }
+      function update(){
+        card.classList.toggle('isPlaying',!video.paused);
+        label(toggle,video.paused?local('播放','Play'):local('暂停','Pause'));
+        label(back,local('上一帧','Previous frame'));
+        label(next,local('下一帧','Next frame'));
+        label(range,local('选择帧','Select frame'));
+        show(frame);
+      }
+      function seek(index){
+        video.pause();
+        show(index);
+        // Target the middle of the chosen frame to avoid a boundary rounding error.
+        video.removeAttribute('poster');
+        video.currentTime=(frame-0.5)/fps;
+      }
+      function tick(){
+        const index=1+Math.floor(video.currentTime*fps);
+        if(frame!==index) show(index);
+        if(!video.paused) animation=requestAnimationFrame(tick);
+      }
+      function playPause(){
+        if(!video.paused) video.pause();
+        else video.play().catch(error=>{
+          if(error.name!=='AbortError') video.controls=true;
+        });
+      }
+      video.addEventListener('play',()=>{
+        clips.forEach(other=>{if(other!==video) other.pause()});
+        update();
+        cancelAnimationFrame(animation);
+        tick();
+      });
+      video.addEventListener('pause',()=>{
+        cancelAnimationFrame(animation);
+        if(!video.seeking) show(1+Math.floor(video.currentTime*fps));
+        update();
+      });
+      video.addEventListener('click',playPause);
+      toggle.addEventListener('click',playPause);
+      back.addEventListener('click',()=>seek(frame===1?count:frame-1));
+      next.addEventListener('click',()=>seek(frame===count?1:frame+1));
+      range.addEventListener('input',()=>seek(Number(range.value)));
+      byId('langBtn').addEventListener('click',update);
+      update();
+      if(!video.paused) tick();
+    }
+    if(video.readyState>=1) prepare();
+    else video.addEventListener('loadedmetadata',prepare,{once:true});
+  });
+})();

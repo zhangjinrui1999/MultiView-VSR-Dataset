@@ -2,9 +2,17 @@
 
 # MultiView VSR
 
-[English](README.md) · **简体中文** · [查看七个机位](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/)
+[English](README.md) · **简体中文** · [观看实拍样例](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh#samples) · [对比七个机位](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh#views)
 
 从侧面 75° 看过去，还能看清双唇闭合的瞬间吗？**MultiView VSR** 是面向中文唇语识别的多视角数据集。七台相机同步记录说话人的同一次发音，七路视频可逐帧对齐。研究者可以直接对照不同视角下的同一个唇部动作，避免重复发音带来的动作差异。
+
+## 实拍样例
+
+[![四段灰度唇部短片预览](assets/samples/strip.jpg)](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh#samples)
+
+[样例播放器](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh#samples)单独展示四段实拍短片。每段仅保留唇部区域，画面为灰度，帧率为 25 fps。可慢放或逐帧查看双唇的开合过程。
+
+我们已移除原音轨、背景、原文件标识和拍摄元数据。这些处理无法保证完全匿名。仓库未上传原始数据。
 
 ## 说话人与对话内容
 
@@ -31,6 +39,4 @@
 
 ## 浏览项目
 
-本仓库提供数据集介绍和交互式机位示意图。页面中的人脸点云由程序生成，仓库不包含参与者的录制影像或其他原始样本。
-
-如需本地浏览，用浏览器打开项目目录中的 [index.html](index.html) 即可，无需构建。
+[交互式机位示意图](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh#views)中的人脸点云由程序生成。如需本地浏览，用浏览器打开项目目录中的 [index.html](index.html) 即可，无需构建。

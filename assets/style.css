@@ -179,3 +179,47 @@ dialog h2{font-size:25px}
   :root{scroll-behavior:auto}
   *{transition:none!important}
 }
+
+/* Sample clips */
+.sampleGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:26px 0 15px}
+.sampleClip{border:1px solid var(--rule);border-radius:12px;background:white}
+.sampleClip.isPlaying{border-color:#96aef8;box-shadow:0 4px 16px #2453e10d}
+.sampleHead,.sampleControls>div,.sampleControls button{display:flex;align-items:center}
+.sampleHead{padding:13px 16px;justify-content:space-between}
+.sampleHead h3{font:600 14px/1.4 var(--mono);letter-spacing:0}
+.sampleHead span{font:13px var(--mono);color:var(--gray)}
+.sampleClip.isPlaying h3{color:var(--blue)}
+.sampleClip video{display:block;width:100%;aspect-ratio:16/9;background:#0c162c;cursor:pointer}
+.sampleControls{padding:4px 14px 14px}
+.sampleControls>div{justify-content:center;gap:6px}
+.sampleControls input{display:block;width:100%;margin:0 0 3px;height:30px;accent-color:var(--blue);cursor:pointer}
+.sampleControls button{justify-content:center;width:40px;height:40px;border-radius:50%}
+.sampleControls button:hover{background:#eff4ff}
+.sampleControls .toggleClip{background:var(--blue);color:#fff}
+.sampleControls .toggleClip:hover{background:#183fb5}
+.toggleClip .icon{fill:currentColor;stroke-width:1}
+.sampleClip:not(.isPlaying) .toggleClip path+path,.sampleClip.isPlaying .toggleClip path:first-child{display:none}
+@media(max-width:950px){
+  .sampleGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .sampleGrid{gap:10px;margin-top:18px}
+  .sampleHead{padding:10px}
+  .sampleHead h3{font-size:13px}
+  .sampleHead span{font-size:12px}
+  .sampleControls{padding:2px 8px 10px}
+  .sampleControls>div{gap:2px}
+  .sampleControls button{width:36px;height:36px}
+}
+@media(max-width:315px){
+  .sampleGrid{grid-template-columns:1fr}
+}
+#readme{margin-right:26px}
+.sampleClip{min-width:0;overflow:hidden}
+.sampleHead h3,.sampleHead span{white-space:nowrap}
+:lang(en) .sampleHead h3{font-family:var(--mono)}
+@media(max-width:375px){
+  .sampleHead{padding:9px 8px}
+  .sampleHead h3,.sampleHead span{font-size:11px}
+  .sampleControls button{width:32px;height:32px}
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>MultiView VSR · 中文多视角唇语数据集</title>
-  <meta name="description" content="Seven synchronized views of Chinese visual speech. Explore camera angles, everyday dialogue and research questions in MultiView VSR. 七个同步机位记录同一次发音。">
+  <meta name="description" content="Seven synchronized views of Chinese visual speech. Explore four silent lip clips frame by frame and compare camera angles. 七机位中文多视角唇语数据集，支持逐帧查看唇部样例。">
   <meta name="theme-color" content="#fbfcff">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
@@ -17,13 +17,14 @@
   <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="lang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5C6 8 6 16 12 21.5c6-5.5 6-13.5 0-19Z"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 19 12 6 20Z" fill="currentColor"/></symbol>
   <symbol id="compare" viewBox="0 0 24 24"><path d="M10 5H3v14h7M14 5h7v14h-7M12 2v20"/></symbol>
 </svg>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#overview"><img src="assets/icon.svg" alt="">MultiView VSR</a>
     <nav aria-label="主导航" data-label="Main navigation">
-      <a href="#overview" data-en="Overview">概览</a>
+      <a href="#samples" data-en="Samples">唇部样例</a>
       <a href="#views" data-en="Camera views">机位对比</a>
       <a href="#research" data-en="Research">研究方向</a>
       <a href="#access" data-en="Data access">数据获取</a>
@@ -42,8 +43,8 @@
       <p class="subtitle" data-en="Chinese Multi-View Lipreading Dataset">中文多视角唇语数据集</p>
       <p class="lead" data-en="Seven synchronized cameras capture each utterance. Compare the same lip movement frame by frame, from a frontal view to a 75° side view.">七台相机同步记录同一次发音。从正面到 75° 侧面，逐帧比较同一个唇部动作。</p>
       <div class="actions">
-        <a class="primary" href="#views"><span data-en="Explore views">探索七个机位</span><svg class="icon"><use href="#next"/></svg></a>
-        <a class="secondary" id="readme" href="https://github.com/zhangjinrui1999/MultiView-VSR-Dataset/blob/main/README.zh-CN.md"><span data-en="Read the overview">阅读数据集说明</span><svg class="icon"><use href="#out"/></svg></a>
+        <a class="primary" href="#samples"><svg class="icon"><use href="#play"/></svg><span data-en="View clips">观看唇部样例</span></a>
+        <a class="secondary" href="#views"><span data-en="Explore views">探索七个机位</span><svg class="icon"><use href="#next"/></svg></a>
       </div>
     </div>
     <figure class="instrument">
@@ -74,6 +75,47 @@
     <div><dt data-en="Everyday scenarios">日常对话场景</dt><dd>40</dd></div>
     <div><dt data-en="Subscenarios per scenario">每个场景的子场景数</dt><dd>10–20</dd></div>
   </dl>
+  <section class="wrap block" id="samples" aria-labelledby="sampleTitle">
+    <div class="eyebrow"><span></span>Sample clips</div>
+    <div class="sectionHead">
+      <h2 id="sampleTitle" data-en="Lip movements, frame by frame">逐帧观察唇形变化</h2>
+      <div class="filters sampleSpeeds" role="group" aria-label="播放速度" data-label="Playback speed">
+        <button type="button" data-rate="0.25" aria-pressed="false">0.25×</button>
+        <button type="button" data-rate="0.5" aria-pressed="false">0.5×</button>
+        <button type="button" data-rate="1" aria-pressed="true">1×</button>
+      </div>
+    </div>
+    <p class="hint" data-en="Play each clip at its original speed or in slow motion. Step through the frames to see when the lips meet and part.">选择一段样例，切换播放速度，或逐帧查看上下唇接触与分离的瞬间。</p>
+    <div class="sampleGrid">
+      <div class="sampleClip" role="group" aria-labelledby="clip01">
+        <div class="sampleHead"><h3 id="clip01" data-en="Clip 01">样例 01</h3><span></span></div>
+        <video poster="assets/samples/01.jpg" src="assets/samples/01.mp4" aria-labelledby="clip01" controls muted loop playsinline preload="auto"></video>
+      </div>
+      <div class="sampleClip" role="group" aria-labelledby="clip02">
+        <div class="sampleHead"><h3 id="clip02" data-en="Clip 02">样例 02</h3><span></span></div>
+        <video poster="assets/samples/02.jpg" src="assets/samples/02.mp4" aria-labelledby="clip02" controls muted loop playsinline preload="auto"></video>
+      </div>
+      <div class="sampleClip" role="group" aria-labelledby="clip03">
+        <div class="sampleHead"><h3 id="clip03" data-en="Clip 03">样例 03</h3><span></span></div>
+        <video poster="assets/samples/03.jpg" src="assets/samples/03.mp4" aria-labelledby="clip03" controls muted loop playsinline preload="auto"></video>
+      </div>
+      <div class="sampleClip" role="group" aria-labelledby="clip04">
+        <div class="sampleHead"><h3 id="clip04" data-en="Clip 04">样例 04</h3><span></span></div>
+        <video poster="assets/samples/04.jpg" src="assets/samples/04.mp4" aria-labelledby="clip04" controls muted loop playsinline preload="auto"></video>
+      </div>
+    </div>
+    <p class="viewNote" data-en="These four excerpts are shown independently. Each shows only the mouth in grayscale. Audio and recording metadata have been removed.">四段实拍样例独立展示，仅保留灰度唇部画面。音轨、原始编号和拍摄信息均已移除。</p>
+    <template id="sampleControls">
+      <div class="sampleControls">
+        <input type="range" min="1" max="1" value="1" step="1">
+        <div>
+          <button type="button" class="stepBack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
+          <button type="button" class="toggleClip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5 19 12 7 19Z"/><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+          <button type="button" class="stepNext"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+        </div>
+      </div>
+    </template>
+  </section>
   <section class="wrap block" id="views">
     <div class="eyebrow"><span></span>Camera views</div>
     <div class="sectionHead">
@@ -110,7 +152,8 @@
   <section class="wrap block divide" id="access">
     <div><div class="eyebrow"><span></span>Data access</div>
     <h2 data-en="Dataset availability">数据获取</h2></div>
-    <div><p class="detail" data-en="This project shares the dataset description and the interactive camera diagram. Participant recordings and raw samples are not available for download here.">本项目公开数据集介绍和交互式机位示意图。参与者的录制影像和其他原始样本不在此提供下载。</p>
+    <div><p class="detail" data-en="The public project includes a dataset overview, four processed lip clips and an interactive camera diagram. Original recordings and other raw data are not distributed here.">本项目公开数据集介绍、四段经过隐私处理的唇部样例和交互式机位示意图。原始录制文件及其他原始数据不在此提供下载。</p>
+    <a class="repo" id="readme" href="https://github.com/zhangjinrui1999/MultiView-VSR-Dataset/blob/main/README.zh-CN.md"><span data-en="Read the dataset overview">阅读数据集说明</span><svg class="icon"><use href="#out"/></svg></a>
     <a class="repo" href="https://github.com/zhangjinrui1999/MultiView-VSR-Dataset"><svg class="icon"><use href="#github"/></svg> MultiView-VSR-Dataset <svg class="icon"><use href="#out"/></svg></a></div>
   </section>
 </main>
