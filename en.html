@@ -17,8 +17,8 @@
   </script>
   <meta name="theme-color" content="#fbfcff">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=85e5910fff">
-  <script defer src="assets/main.js?v=61cc4b6c69"></script>
+  <link rel="stylesheet" href="assets/style.css?v=4a4ef7c7b8">
+  <script defer src="assets/main.js?v=798362dbfe"></script>
 </head>
 <body id="overview">
 <svg xmlns="http://www.w3.org/2000/svg" class="glyphs" aria-hidden="true">
@@ -72,7 +72,7 @@
         </svg>
         <canvas id="heroFace" width="512" height="512" role="img" aria-label="Illustration of a synthetic face"></canvas>
         <div class="readout"><span id="activeID">l45</span><span class="angle" id="activeYaw">45°</span></div>
-        <div class="tilt"><span>LABELED CLIPS</span> <b id="activeCount">20,122</b></div>
+        <div class="tilt"><span>UPWARD TILT</span> <b id="activeTilt">0°</b></div>
       </div>
       <figcaption>
         <button type="button" class="circle prev" id="prev" aria-label="Previous view"><svg class="icon"><use href="#next"/></svg></button>
@@ -132,16 +132,16 @@
     <div class="eyebrow"><span></span>Camera views</div>
     <div class="sectionHead">
       <h2 id="viewsHeading">Seven views of Chinese speech</h2>
-      <div class="filters" role="group" aria-label="Filter views by audio availability">
+      <div class="filters" role="group" aria-label="Filter views by camera tilt">
         <button data-filter="all" aria-pressed="true">All</button>
-        <button data-filter="audio" aria-pressed="false">Some audio</button>
-        <button data-filter="silent" aria-pressed="false">No audio</button>
+        <button data-filter="level" aria-pressed="false">Level</button>
+        <button data-filter="up" aria-pressed="false">Upward</button>
       </div>
     </div>
-    <p class="hint">Select a camera to compare two views and their clip counts. The point clouds are illustrations. Of 20,122 recordings, 20,118 have all seven views. The other four lack a z45 video.</p>
+    <p class="hint">Select a camera to compare two point-cloud illustrations. Five cameras are level. Two look up at 45°, one from the front (z45) and one from 45° to the left (l4545).</p>
     <div class="gallery" id="gallery"></div>
     <noscript>See the English README for counts by camera. Enable JavaScript to compare views.</noscript>
-    <p class="viewNote">Only 15,716 source clips (11.16%) contain AAC audio. They come from six speakers in the independent scripts corpus. The public examples are silent.</p>
+    <p class="viewNote">Of 20,122 recordings, 20,118 have all seven views. The other four lack a z45 video. Only 15,716 source clips (11.16%) contain AAC audio. They come from six speakers in the independent scripts corpus. The public examples are silent.</p>
     <article class="alignment" id="alignment">
       <div>
         <h3>How do you find the same character in two views?</h3>
@@ -267,7 +267,7 @@
     <div><select id="leftView" aria-label="Left view"></select><canvas id="leftFace" role="img"></canvas><p class="metrics" id="leftInfo"></p></div>
     <div><select id="rightView" aria-label="Right view"></select><canvas id="rightFace" role="img"></canvas><p class="metrics" id="rightInfo"></p></div>
   </div>
-  <p class="hint">Point clouds illustrate viewing directions. A camera icon indicates a view without an illustrated angle. Counts refer to source clips.</p>
+  <p class="hint">Both views show the same synthetic face. Counts refer to the source clips, with frames counted once per crop type.</p>
 </dialog>
 </body>
 </html>

@@ -7,8 +7,8 @@ const views = [
   ['z',0,0,'正面','Frontal',20122,3810699,3144],
   ['r45',-45,0,'右侧 45°','Right 45°',20122,3794773,3144],
   ['r90',-90,0,'右侧 90°','Right 90°',20122,3811284,0],
-  ['z45',null,null,'附加机位','Additional view',20118,3795078,3140],
-  ['l4545',null,null,'附加机位','Additional view',20122,3793151,3144]
+  ['z45',0,45,'正面仰拍','Front, tilted up',20118,3795078,3140],
+  ['l4545',45,45,'左侧仰拍','Left, tilted up',20122,3793151,3144]
 ];
 const rad = Math.PI / 180;
 const sq = x => x*x;
@@ -137,6 +137,8 @@ const byId=id=>document.getElementById(id);
 const english=document.documentElement.lang==='en';
 const local=(zh,en)=>english?en:zh;
 const label=i=>local(views[i][3],views[i][4]);
+const direction=i=>i===5?local('正面 · 仰拍 45°','Front · 45° up'):
+  i===6?local('左侧 45° · 仰拍 45°','Left 45° · 45° up'):label(i);
 const number=value=>value.toLocaleString('en-US');
 const countText=i=>number(views[i][5])+local(' 段',' clips');
 const languageLink=byId('langBtn');
@@ -148,43 +150,28 @@ preserveSection();
 window.addEventListener('hashchange',preserveSection);
 
 let current=1;
-const sequence=views.map((_,i)=>i).filter(i=>views[i][1]!==null);
+
 function showMainView(position){
-  current=(position+sequence.length)%sequence.length;
-  const i=sequence[current];
-  const [id,yaw]=views[i];
+  current=(position+views.length)%views.length;
+  const i=current;
+  const [id,yaw,up]=views[i];
   byId('activeID').textContent=id;
   byId('activeYaw').textContent=Math.abs(yaw)+'°';
-  byId('activeCount').textContent=number(views[i][5]);
-  byId('activeView').textContent=local('机位示意','Illustration')+' · '+label(i);
-  byId('heroFace').setAttribute('aria-label',local('合成人脸示意，','Synthetic face, ')+label(i));
+  byId('activeTilt').textContent=up+'°';
+  byId('activeView').textContent=local('机位示意','Illustration')+' · '+direction(i);
+  byId('heroFace').setAttribute('aria-label',local('合成人脸示意，','Synthetic face, ')+direction(i));
   renderFace(byId('heroFace'),i);
 }
 byId('prev').addEventListener('click',()=>showMainView(current-1));
 byId('nextView').addEventListener('click',()=>showMainView(current+1));
 const gallery=byId('gallery');
 const pop=byId('comparison');
-function drawView(canvas,i,mini=false){
-  if(views[i][1]!==null){renderFace(canvas,i,mini);return;}
-  // For views without confirmed geometry, show a camera symbol only.
-  canvas.width=canvas.height=300;
-  const c=canvas.getContext('2d');
-  c.strokeStyle='#2c58bf';
-  c.lineWidth=4;
-  c.beginPath();
-  c.moveTo(61,104);c.lineTo(103,104);c.lineTo(119,78);c.lineTo(181,78);
-  c.lineTo(197,104);c.lineTo(239,104);c.quadraticCurveTo(254,104,254,119);
-  c.lineTo(254,211);c.quadraticCurveTo(254,226,239,226);c.lineTo(61,226);
-  c.quadraticCurveTo(46,226,46,211);c.lineTo(46,119);c.quadraticCurveTo(46,104,61,104);c.stroke();
-  c.beginPath();c.arc(150,164,43,0,Math.PI*2);c.stroke();
-  c.beginPath();c.arc(219,130,6,0,Math.PI*2);c.fillStyle='#ec6747';c.fill();
-}
-const cards=views.map(([id,yaw,tilt,zh,en,clips,frames,audio],i)=>{
+const cards=views.map(([id,,tilt],i)=>{
   const el=document.createElement('button');
   el.className='frame';
   el.type='button';
-  el.dataset.type=audio?'audio':'silent';
-  el.setAttribute('aria-label',local('对比机位 ','Compare view ')+id+', '+label(i)+', '+countText(i));
+  el.dataset.type=tilt?'up':'level';
+  el.setAttribute('aria-label',local('对比机位 ','Compare view ')+id+', '+direction(i)+', '+countText(i));
   el.innerHTML='<span class="code">'+id+'</span><svg class="icon"><use href="#out"/></svg><canvas aria-hidden="true"></canvas><strong>'+label(i)+'</strong><span class="viewType">'+countText(i)+'</span>';
   el.addEventListener('click',()=>compare(i===2?1:2,i));
   gallery.appendChild(el);
@@ -198,7 +185,7 @@ filters.forEach(filter=>filter.addEventListener('click',()=>{
 }));
 const selects=['left','right'].map(side=>byId(side+'View'));
 selects.forEach(select=>{
-  views.forEach(([id],i)=>select.add(new Option(id+' · '+label(i),String(i))));
+  views.forEach(([id],i)=>select.add(new Option(id+' · '+direction(i),String(i))));
   select.addEventListener('change',updatePair);
 });
 function updatePair(){
@@ -206,8 +193,8 @@ function updatePair(){
     const i=Number(selects[k].value);
     const display=byId(side+'Face');
     const [id,,,,,clips,frames,audio]=views[i];
-    drawView(display,i);
-    display.setAttribute('aria-label',id+' · '+label(i));
+    renderFace(display,i);
+    display.setAttribute('aria-label',id+' · '+direction(i));
     const metrics=[[local('配对视频','Clips'),clips],[local('帧数','Frames'),frames],[local('含音轨','With AAC'),audio]];
     byId(side+'Info').innerHTML=metrics.map(([title,v])=>'<span>'+title+'<b>'+number(v)+'</b></span>').join('');
     Array.from(selects[k].options).forEach((opt,j)=>opt.disabled=j===Number(selects[1-k].value));
@@ -226,7 +213,7 @@ pop.addEventListener('click',e=>{
 });
 document.querySelectorAll('[data-pair]').forEach(btn=>btn.addEventListener('click',()=>compare(...btn.dataset.pair.split(',').map(Number))));
 showMainView(current);
-cards.forEach((el,i)=>drawView(el.querySelector('canvas'),i,true));
+cards.forEach((el,i)=>renderFace(el.querySelector('canvas'),i,true));
 
 // Each sample is a separate, constant-frame-rate excerpt.
 (() => {

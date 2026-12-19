@@ -371,3 +371,12 @@ tfoot th,tfoot td{border:0;font-weight:600}
   .timeAxis{font-size:9px}
   .alignment{padding-inline:12px}
 }
+.frame strong{font-size:15px}
+:lang(en) .frame strong{font-size:14px}
+.caption{font-family:inherit;font-variant-numeric:tabular-nums}
+@media(max-width:580px){
+  .caption{font-size:11px;min-width:0}
+  figcaption .circle{flex:none}
+  .pair select{width:100%;padding-inline:1px}
+  .pair select,.pair p{font-size:11px}
+}

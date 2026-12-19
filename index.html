@@ -17,8 +17,8 @@
   </script>
   <meta name="theme-color" content="#fbfcff">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=85e5910fff">
-  <script defer src="assets/main.js?v=61cc4b6c69"></script>
+  <link rel="stylesheet" href="assets/style.css?v=4a4ef7c7b8">
+  <script defer src="assets/main.js?v=798362dbfe"></script>
 </head>
 <body id="overview">
 <svg xmlns="http://www.w3.org/2000/svg" class="glyphs" aria-hidden="true">
@@ -72,7 +72,7 @@
         </svg>
         <canvas id="heroFace" width="512" height="512" role="img" aria-label="程序生成的人脸点云示意"></canvas>
         <div class="readout"><span id="activeID">l45</span><span class="angle" id="activeYaw">45°</span></div>
-        <div class="tilt"><span>配对视频</span> <b id="activeCount">20,122</b></div>
+        <div class="tilt"><span>仰角</span> <b id="activeTilt">0°</b></div>
       </div>
       <figcaption>
         <button type="button" class="circle prev" id="prev" aria-label="上一个机位"><svg class="icon"><use href="#next"/></svg></button>
@@ -132,16 +132,16 @@
     <div class="eyebrow"><span></span>Camera views</div>
     <div class="sectionHead">
       <h2 id="viewsHeading">七个机位下的中文发音</h2>
-      <div class="filters" role="group" aria-label="按音轨筛选机位">
+      <div class="filters" role="group" aria-label="按拍摄方向筛选机位">
         <button data-filter="all" aria-pressed="true">全部</button>
-        <button data-filter="audio" aria-pressed="false">部分有声</button>
-        <button data-filter="silent" aria-pressed="false">无音轨</button>
+        <button data-filter="level" aria-pressed="false">平视</button>
+        <button data-filter="up" aria-pressed="false">仰拍</button>
       </div>
     </div>
-    <p class="hint">点击机位卡片，并排对比拍摄方向和视频数量。人脸点云为示意图。20,122 组录制中，20,118 组有完整的七个视角，其余 4 组缺少 z45 视频。</p>
+    <p class="hint">点击机位卡片，对比两个视角的人脸点云示意图。五个机位平视拍摄，另外两个机位分别从正面（z45）和左侧 45°（l4545）向上仰拍 45°。</p>
     <div class="gallery" id="gallery"></div>
     <noscript>各机位统计见中文 README。请启用 JavaScript 使用机位对比。</noscript>
-    <p class="viewNote">原始配对视频中，15,716 段（11.16%）含 AAC 音轨，均来自独立文稿语料的 6 名说话人。公开样例均已移除音轨。</p>
+    <p class="viewNote">20,122 组录制中，20,118 组有完整的七个视角，其余 4 组缺少 z45 视频。原始配对视频中，15,716 段（11.16%）含 AAC 音轨，均来自独立文稿语料的 6 名说话人。公开样例均已移除音轨。</p>
     <article class="alignment" id="alignment">
       <div>
         <h3>怎样在两个视角里找到同一个字？</h3>
@@ -267,7 +267,7 @@
     <div><select id="leftView" aria-label="左侧机位"></select><canvas id="leftFace" role="img"></canvas><p class="metrics" id="leftInfo"></p></div>
     <div><select id="rightView" aria-label="右侧机位"></select><canvas id="rightFace" role="img"></canvas><p class="metrics" id="rightInfo"></p></div>
   </div>
-  <p class="hint">点云仅用于示意拍摄方向。相机图标表示该机位未绘制具体角度。数量按原始配对视频统计。</p>
+  <p class="hint">两侧为同一个合成人脸模型。表中数量按原始配对视频统计，帧数为每种裁剪各自的帧数。</p>
 </dialog>
 </body>
 </html>

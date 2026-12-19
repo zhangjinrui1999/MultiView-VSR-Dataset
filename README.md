@@ -38,16 +38,16 @@ The public repository includes the website, documentation and four processed pre
 
 [Explore the view codes](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html#views). Each crop stream contains 26,574,926 frames. Within one view, the head and lower-face crops share frame indices and presentation timestamps (PTS).
 
-| View code | Labeled clips | Frames per crop stream | Clips with AAC audio |
-| :--- | ---: | ---: | ---: |
-| `l90` | 20,122 | 3,790,564 | 0 |
-| `l45` | 20,122 | 3,779,377 | 3,144 |
-| `z` (frontal) | 20,122 | 3,810,699 | 3,144 |
-| `r45` | 20,122 | 3,794,773 | 3,144 |
-| `r90` | 20,122 | 3,811,284 | 0 |
-| `z45` | 20,118 | 3,795,078 | 3,140 |
-| `l4545` | 20,122 | 3,793,151 | 3,144 |
-| **Total** | **140,850** | **26,574,926** | **15,716** |
+| View code | Camera position | Labeled clips | Frames per crop stream | Clips with AAC audio |
+| :--- | :--- | ---: | ---: | ---: |
+| `l90` | Left 90° | 20,122 | 3,790,564 | 0 |
+| `l45` | Left 45° | 20,122 | 3,779,377 | 3,144 |
+| `z` | Frontal | 20,122 | 3,810,699 | 3,144 |
+| `r45` | Right 45° | 20,122 | 3,794,773 | 3,144 |
+| `r90` | Right 90° | 20,122 | 3,811,284 | 0 |
+| `z45` | Frontal, 45° upward tilt | 20,118 | 3,795,078 | 3,140 |
+| `l4545` | Left 45°, 45° upward tilt | 20,122 | 3,793,151 | 3,144 |
+| **Total** | | **140,850** | **26,574,926** | **15,716** |
 
 AAC audio is present in **11.16%** of labeled MP4s, all from six speakers in the independent scripts corpus. For audiovisual experiments, read the audio from the corresponding MP4. The LMDB contains individually encoded WebP frames, labels and metadata.
 
