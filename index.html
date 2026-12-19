@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>MultiView VSR · 多视角中文唇读数据集</title>
-  <meta name="description" content="多视角中文唇读数据集包含 59 名说话人、20,122 组录制和 140,850 段配对视频。在线查看唇部样例、七个机位、逐字标注及训练测试划分。">
+  <meta name="description" content="多视角中文唇读数据集已处理 59 名说话人的 140,850 段配对视频，另有 100 名说话人的录制待处理。查看七个机位、逐字标注及数据获取方式。">
   <link rel="alternate" hreflang="zh-CN" href="https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh">
   <link rel="alternate" hreflang="en" href="https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html">
   <script>
@@ -17,8 +17,8 @@
   </script>
   <meta name="theme-color" content="#fbfcff">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=4a4ef7c7b8">
-  <script defer src="assets/main.js?v=798362dbfe"></script>
+  <link rel="stylesheet" href="assets/style.css?v=752011b75d">
+  <script defer src="assets/main.js?v=c4225c8778"></script>
 </head>
 <body id="overview">
 <svg xmlns="http://www.w3.org/2000/svg" class="glyphs" aria-hidden="true">
@@ -72,7 +72,7 @@
         </svg>
         <canvas id="heroFace" width="512" height="512" role="img" aria-label="程序生成的人脸点云示意"></canvas>
         <div class="readout"><span id="activeID">l45</span><span class="angle" id="activeYaw">45°</span></div>
-        <div class="tilt"><span>仰角</span> <b id="activeTilt">0°</b></div>
+        <div class="tilt"><span>俯角</span> <b id="activeTilt">0°</b></div>
       </div>
       <figcaption>
         <button type="button" class="circle prev" id="prev" aria-label="上一个机位"><svg class="icon"><use href="#next"/></svg></button>
@@ -81,12 +81,16 @@
       </figcaption>
     </figure>
   </section>
-  <dl class="wrap stats">
-    <div><dt>说话人</dt><dd>59</dd></div>
+  <dl class="wrap stats" aria-label="已处理数据">
+    <div><dt>已处理样本的说话人数</dt><dd>59</dd></div>
     <div><dt>录制组</dt><dd>20,122</dd></div>
     <div><dt>配对视频</dt><dd>140,850</dd></div>
     <div><dt>七视角齐全的录制组占比</dt><dd>99.98%</dd></div>
   </dl>
+  <section class="wrap pendingBatch" aria-labelledby="batchTitle">
+    <h2 id="batchTitle">待处理数据</h2>
+    <p>另有 <strong>100 名说话人</strong> 的录制尚未处理。这批数据单视角合计 <strong>200 小时</strong>，七个视角累计 <strong>1,400 小时</strong>。</p>
+  </section>
   <section class="wrap block" id="samples" aria-labelledby="sampleTitle">
     <div class="eyebrow"><span></span>Sample clips</div>
     <div class="sectionHead">
@@ -135,10 +139,10 @@
       <div class="filters" role="group" aria-label="按拍摄方向筛选机位">
         <button data-filter="all" aria-pressed="true">全部</button>
         <button data-filter="level" aria-pressed="false">平视</button>
-        <button data-filter="up" aria-pressed="false">仰拍</button>
+        <button data-filter="down" aria-pressed="false">俯拍</button>
       </div>
     </div>
-    <p class="hint">点击机位卡片，对比两个视角的人脸点云示意图。五个机位平视拍摄，另外两个机位分别从正面（z45）和左侧 45°（l4545）向上仰拍 45°。</p>
+    <p class="hint">点击机位卡片，对比两个视角的人脸点云示意图。五个机位平视拍摄，另外两个机位分别从正面（z45）和左侧 45°（l4545）俯拍，俯角均为 45°。</p>
     <div class="gallery" id="gallery"></div>
     <noscript>各机位统计见中文 README。请启用 JavaScript 使用机位对比。</noscript>
     <p class="viewNote">20,122 组录制中，20,118 组有完整的七个视角，其余 4 组缺少 z45 视频。原始配对视频中，15,716 段（11.16%）含 AAC 音轨，均来自独立文稿语料的 6 名说话人。公开样例均已移除音轨。</p>
@@ -223,7 +227,7 @@
     <div>
       <div class="eyebrow"><span></span>Data quality</div>
       <h2>样本读取与质量检查</h2>
-      <p class="detail">统计范围为按说话人去重后保留的 59 人。35 段缺少标签的视频和 4 份没有对应视频的标签均未计入配对样本。</p>
+      <p class="detail">配对视频统计与训练测试划分仅涵盖去重后保留的 59 人，尚未计入新增 100 人的录制。35 段缺少标签的视频和 4 份没有对应视频的标签均未计入配对样本。</p>
     </div>
     <div class="checks">
       <details open>
@@ -252,7 +256,9 @@
   <section class="wrap block divide" id="access">
     <div><div class="eyebrow"><span></span>Data access</div>
     <h2>数据获取</h2></div>
-    <div><p class="detail">本项目公开数据集说明、交互式机位示意图和四段经过隐私处理的唇部样例。原始录制、逐段标注、LMDB 数据库及划分清单不在本仓库提供下载。</p>
+    <div>
+    <p class="contact">如需获取 MultiView VSR 数据集，请联系 <a href="mailto:18855160551@163.com">18855160551@163.com</a>。</p>
+    <p class="detail">本项目公开数据集说明、交互式机位示意图和四段经过隐私处理的唇部样例。原始录制、逐段标注、LMDB 数据库及划分清单不在本仓库提供下载。</p>
     <a class="repo" id="readme" href="https://github.com/zhangjinrui1999/MultiView-VSR-Dataset/blob/main/README.zh-CN.md"><span>阅读数据集说明</span><svg class="icon"><use href="#out"/></svg></a>
     <a class="repo" href="https://github.com/zhangjinrui1999/MultiView-VSR-Dataset"><svg class="icon"><use href="#github"/></svg> MultiView-VSR-Dataset <svg class="icon"><use href="#out"/></svg></a></div>
   </section>

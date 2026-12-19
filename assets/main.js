@@ -1,14 +1,14 @@
 /* The surface is a mathematical illustration. No scans, recordings or measurements
    of speakers are used. X is lateral, Y points down and Z is anterior. */
-// View code, schematic yaw and tilt, names, labeled clips, frames and clips with AAC.
+// View code, schematic yaw and downward tilt, names, labeled clips, frames and clips with AAC.
 const views = [
   ['l90',90,0,'左侧 90°','Left 90°',20122,3790564,0],
   ['l45',45,0,'左侧 45°','Left 45°',20122,3779377,3144],
   ['z',0,0,'正面','Frontal',20122,3810699,3144],
   ['r45',-45,0,'右侧 45°','Right 45°',20122,3794773,3144],
   ['r90',-90,0,'右侧 90°','Right 90°',20122,3811284,0],
-  ['z45',0,45,'正面仰拍','Front, tilted up',20118,3795078,3140],
-  ['l4545',45,45,'左侧仰拍','Left, tilted up',20122,3793151,3144]
+  ['z45',0,45,'正面俯拍','Front, tilted down',20118,3795078,3140],
+  ['l4545',45,45,'左侧俯拍','Left, tilted down',20122,3793151,3144]
 ];
 const rad = Math.PI / 180;
 const sq = x => x*x;
@@ -100,8 +100,9 @@ function makeModel(){
 }
 const model=makeModel();
 function project(idx){
-  const [,yaw,up]=views[idx];
-  const c=Math.cos(yaw*rad),s=Math.sin(yaw*rad),v=Math.sin(up*rad),w=Math.cos(up*rad);
+  // With Y pointing down, the camera above the speaker has a negative Y component.
+  const [,yaw,down]=views[idx];
+  const c=Math.cos(yaw*rad),s=Math.sin(yaw*rad),v=-Math.sin(down*rad),w=Math.cos(down*rad);
   const dots=[];
   for (const [x,y,z,nx,ny,nz,lip,shade] of model){
     const facing=(nx*s+nz*c)*w+ny*v;
@@ -120,8 +121,9 @@ function renderFace(canvas,idx,mini=false){
   canvas.width=canvas.height=size;
   const ctx=canvas.getContext('2d');
   const p=projections[idx]??(projections[idx]=project(idx));
-  const scale=size*.458;
-  ctx.setTransform(scale,0,0,scale,size*.502,size*(views[idx][2]?.536:.504));
+  const tilted=views[idx][2]!==0;
+  const scale=size*(tilted ? .42 : .458);
+  ctx.setTransform(scale,0,0,scale,size*.502,size*(tilted ? .5 : .504));
   const palette=Array.from({length:20},(_,i)=>'rgba(20,53,139,'+(.20+i*.042)+')');
   const coral=Array.from({length:20},(_,i)=>'rgba(237,73,40,'+(.7+i*.015)+')');
   for (const [x,y,,lip,light] of p){
@@ -137,8 +139,8 @@ const byId=id=>document.getElementById(id);
 const english=document.documentElement.lang==='en';
 const local=(zh,en)=>english?en:zh;
 const label=i=>local(views[i][3],views[i][4]);
-const direction=i=>i===5?local('正面 · 仰拍 45°','Front · 45° up'):
-  i===6?local('左侧 45° · 仰拍 45°','Left 45° · 45° up'):label(i);
+const direction=i=>i===5?local('正面 · 俯拍 45°','Front · 45° down'):
+  i===6?local('左侧 45° · 俯拍 45°','Left 45° · 45° down'):label(i);
 const number=value=>value.toLocaleString('en-US');
 const countText=i=>number(views[i][5])+local(' 段',' clips');
 const languageLink=byId('langBtn');
@@ -154,10 +156,10 @@ let current=1;
 function showMainView(position){
   current=(position+views.length)%views.length;
   const i=current;
-  const [id,yaw,up]=views[i];
+  const [id,yaw,down]=views[i];
   byId('activeID').textContent=id;
   byId('activeYaw').textContent=Math.abs(yaw)+'°';
-  byId('activeTilt').textContent=up+'°';
+  byId('activeTilt').textContent=down+'°';
   byId('activeView').textContent=local('机位示意','Illustration')+' · '+direction(i);
   byId('heroFace').setAttribute('aria-label',local('合成人脸示意，','Synthetic face, ')+direction(i));
   renderFace(byId('heroFace'),i);
@@ -170,7 +172,7 @@ const cards=views.map(([id,,tilt],i)=>{
   const el=document.createElement('button');
   el.className='frame';
   el.type='button';
-  el.dataset.type=tilt?'up':'level';
+  el.dataset.type=tilt?'down':'level';
   el.setAttribute('aria-label',local('对比机位 ','Compare view ')+id+', '+direction(i)+', '+countText(i));
   el.innerHTML='<span class="code">'+id+'</span><svg class="icon"><use href="#out"/></svg><canvas aria-hidden="true"></canvas><strong>'+label(i)+'</strong><span class="viewType">'+countText(i)+'</span>';
   el.addEventListener('click',()=>compare(i===2?1:2,i));

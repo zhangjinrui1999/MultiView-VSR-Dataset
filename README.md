@@ -2,11 +2,13 @@
 
 # MultiView VSR · Multi-View Chinese Lipreading Dataset
 
-**English** · [简体中文](README.zh-CN.md) · [Project website](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html)
+**English** · [简体中文](README.zh-CN.md) · [Project website](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html) · [Dataset access](#dataset-access)
 
 [Sample clips](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html#samples) · [Seven views](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html#views) · [Statistics](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html#statistics) · [Splits](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html#splits) · [Frame selection](#selecting-a-frame-by-timestamp) · [Quality checks](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html#quality)
 
 MultiView VSR captures the same Chinese utterance from up to seven viewpoints. Each labeled clip includes a **256 × 256 head crop**, a **96 × 96 lower-face crop** and character-level timestamps for comparing frontal, oblique and profile views.
+
+## Processed dataset
 
 | Speakers after deduplication | Recording groups | Labeled clips | Groups with all seven views |
 | ---: | ---: | ---: | ---: |
@@ -14,7 +16,15 @@ MultiView VSR captures the same Chinese utterance from up to seven viewpoints. E
 
 A recording group brings together files with the same speaker and filename across cameras. A labeled clip pairs a single view’s MP4 with its JSON annotation. The two crops count as one clip. Four groups lack the `z45` video.
 
-## Sample clips and access
+## Recordings awaiting processing
+
+Recordings from **100 additional speakers** total **200 hours** for a single view and **1,400 hours** across all seven views. These figures cover only the new recordings. The clip counts and train/test splits refer to the 59 speakers in the processed set.
+
+## Dataset access
+
+To request access to MultiView VSR, email [18855160551@163.com](mailto:18855160551@163.com).
+
+## Sample clips
 
 [![Watch four grayscale lip-region clips](assets/samples/strip.jpg)](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html#samples)
 
@@ -45,8 +55,8 @@ The public repository includes the website, documentation and four processed pre
 | `z` | Frontal | 20,122 | 3,810,699 | 3,144 |
 | `r45` | Right 45° | 20,122 | 3,794,773 | 3,144 |
 | `r90` | Right 90° | 20,122 | 3,811,284 | 0 |
-| `z45` | Frontal, 45° upward tilt | 20,118 | 3,795,078 | 3,140 |
-| `l4545` | Left 45°, 45° upward tilt | 20,122 | 3,793,151 | 3,144 |
+| `z45` | Frontal, 45° downward tilt | 20,118 | 3,795,078 | 3,140 |
+| `l4545` | Left 45°, 45° downward tilt | 20,122 | 3,793,151 | 3,144 |
 | **Total** | | **140,850** | **26,574,926** | **15,716** |
 
 AAC audio is present in **11.16%** of labeled MP4s, all from six speakers in the independent scripts corpus. For audiovisual experiments, read the audio from the corresponding MP4. The LMDB contains individually encoded WebP frames, labels and metadata.
@@ -90,7 +100,7 @@ print(index, timestamp)  # 2 120
 
 | Check | Findings |
 | :--- | :--- |
-| Pairing | Of 75 speakers, 59 remained after deduplication. The retained files include 140,885 head videos and 140,854 JSON annotations. The paired counts exclude 35 videos without labels and 4 labels without videos. |
+| Pairing | Of the 75 speakers in the original batch, 59 remained after deduplication. The retained files include 140,885 head videos and 140,854 JSON annotations. The paired counts exclude 35 videos without labels and 4 labels without videos. |
 | Recording review | 296 groups were assigned to training only due to missing views, possible numbering errors, timing offsets or script differences. A separate check found 1,060 complete groups in which the longest and shortest views differed by at least 25 frames. |
 | Annotation timing | The last sentence extends beyond the video in 214 clips from 181 groups. Of these clips, 113 have an original `review_flag` of 0. The test sets of A, B, C and D contain 0, 14, 21 and 10 affected clips, respectively. |
 | Lower-face crops | Automatic checks flagged 2,451 clips for possible occlusion, lips leaving the frame or unstable tracking. Of these, 533 have high priority and 1,918 have standard priority. These alerts are independent of the recording-level `review_flag`. |

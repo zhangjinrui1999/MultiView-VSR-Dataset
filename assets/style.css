@@ -380,3 +380,16 @@ tfoot th,tfoot td{border:0;font-weight:600}
   .pair select{width:100%;padding-inline:1px}
   .pair select,.pair p{font-size:11px}
 }
+
+/* Keep the unprocessed recordings separate from the labeled clip counts. */
+.pendingBatch{display:flex;gap:18px;align-items:baseline;justify-content:center;padding:19px 26px;background:#eef3ff;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.66;color:#354666}
+.pendingBatch h2{font-size:15px;line-height:inherit;flex:none;letter-spacing:0;color:var(--blue)}
+.pendingBatch strong{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.contact{font-size:17px;line-height:1.7;margin-bottom:16px;color:var(--ink)}
+.contact a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.contact a:hover{color:#173db4}
+@media(max-width:780px){
+  .pendingBatch{display:block;padding:14px 18px;font-size:14px}
+  .pendingBatch h2{margin-bottom:4px}
+  .contact{margin:12px 0;font-size:16px}
+}
