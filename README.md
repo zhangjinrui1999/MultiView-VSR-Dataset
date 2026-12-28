@@ -2,7 +2,7 @@
 
 # MultiView VSR · Multi-View Chinese Lipreading Dataset
 
-**English** · [简体中文](README.zh-CN.md) · [Project website](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html) · [Dataset access](#dataset-access)
+**English** · [简体中文](README.zh-CN.md) · [Project website](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html) · [中文展示页](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh) · [Dataset access](#dataset-access)
 
 [Sample clips](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html#samples) · [Seven views](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html#views) · [Statistics](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html#statistics) · [Splits](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html#splits) · [Frame selection](#selecting-a-frame-by-timestamp) · [Quality checks](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html#quality)
 
@@ -30,7 +30,7 @@ To request access to MultiView VSR, email [18855160551@163.com](mailto:188551605
 
 [Watch the four clips](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html#samples) individually at 25 fps, in slow motion or frame by frame. Each preview shows only the lip region in grayscale. We removed the audio tracks, backgrounds, original file identifiers and recording metadata. These edits cannot guarantee anonymity.
 
-The public repository includes the website, documentation and four processed previews. The repository does not distribute raw recordings, full annotations, the LMDB database or split manifests. To view the site locally, open [en.html](en.html) in a browser. No build step is required.
+The public repository includes the website, documentation and four processed previews. The repository does not distribute raw recordings, full annotations, the LMDB database or split manifests. To view the site locally, open `en.html` in a browser. No build step is required.
 
 ## Speech and text
 

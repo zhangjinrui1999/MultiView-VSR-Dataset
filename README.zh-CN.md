@@ -2,7 +2,7 @@
 
 # MultiView VSR · 多视角中文唇读数据集
 
-[English](README.md) · **简体中文** · [项目主页](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh) · [数据获取](#数据获取)
+[English](README.md) · **简体中文** · [中文展示页](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh) · [English website](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/en.html) · [数据获取](#数据获取)
 
 [实拍样例](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh#samples) · [七个视角](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh#views) · [数据统计](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh#statistics) · [训练与测试](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh#splits) · [按时间戳选帧](#按时间戳选帧) · [质量检查](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh#quality)
 
@@ -30,7 +30,7 @@ MultiView VSR 为同一次中文发音提供最多七个视角，便于比较正
 
 [观看四段实拍短片](https://zhangjinrui1999.github.io/MultiView-VSR-Dataset/?lang=zh#samples)。每段单独展示，仅保留唇部区域，画面为灰度，帧率为 25 fps，支持慢放和逐帧查看。我们已移除原音轨、背景、原文件标识和拍摄元数据。这些处理无法保证完全匿名。
 
-本仓库提供项目展示页、数据集说明和四段处理后的短片。原始录制、完整标注、LMDB 数据库和划分清单均未公开。如需本地浏览，用浏览器打开 [index.html](index.html) 即可，无需构建。
+本仓库提供项目展示页、数据集说明和四段处理后的短片。原始录制、完整标注、LMDB 数据库和划分清单均未公开。如需本地浏览，用浏览器打开 `index.html` 即可，无需构建。
 
 ## 语料与文本
 
